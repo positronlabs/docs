@@ -104,36 +104,71 @@ h4,
   border: 1px solid var(--pf-hairline);
 }
 
+.frame,
+[data-name="frame"],
 [data-component-item="frame"] {
-  border: 1px solid var(--pf-frame-border);
+  padding: 0 !important;
+  background: transparent !important;
+  border: 1px solid var(--pf-frame-border) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: var(--pf-frame-shadow) !important;
+}
+
+.frame > div[class*="bg-grid"],
+[data-name="frame"] > div[class*="bg-grid"],
+.frame > div.pointer-events-none,
+[data-name="frame"] > div.pointer-events-none {
+  display: none !important;
+}
+
+.frame > div.relative,
+[data-name="frame"] > div.relative,
+[data-component-item="frame-content"] {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: var(--pf-frame-shadow);
-  background: transparent;
 }
 
-[data-component-item="frame-content"] {
-  padding: 0;
-  background: transparent;
-  border: none;
-}
-
+.frame img,
+[data-name="frame"] img,
 [data-component-item="frame"] img,
 [data-component-item="frame-content"] img {
   display: block;
   width: 100%;
   height: auto;
   margin: 0;
+  border-radius: 0 !important;
 }
 
-html:not(.dark):not([data-theme="dark"]) [data-component-item="frame"] img.hidden {
-  display: none;
+html:not(.dark):not([data-theme="dark"]) .frame img.mint-hidden,
+html:not(.dark):not([data-theme="dark"]) [data-name="frame"] img.mint-hidden,
+html:not(.dark):not([data-theme="dark"]) [data-component-item="frame"] img.hidden,
+html:not(.dark):not([data-theme="dark"]) [data-component-item="frame"] img.mint-hidden {
+  display: none !important;
 }
 
+html.dark .frame img[class*="dark:mint-hidden"],
+html.dark [data-name="frame"] img[class*="dark:mint-hidden"],
 html.dark [data-component-item="frame"] img[class*="dark:hidden"],
+html.dark [data-component-item="frame"] img[class*="dark:mint-hidden"],
+html[data-theme="dark"] .frame img[class*="dark:mint-hidden"],
 html[data-theme="dark"] [data-component-item="frame"] img[class*="dark:hidden"],
+.dark .frame img[class*="dark:mint-hidden"],
 .dark [data-component-item="frame"] img[class*="dark:hidden"] {
-  display: none;
+  display: none !important;
+}
+
+html.dark .frame img[class*="dark:mint-block"],
+html.dark [data-name="frame"] img[class*="dark:mint-block"],
+html.dark [data-component-item="frame"] img[class*="dark:block"],
+html[data-theme="dark"] .frame img[class*="dark:mint-block"],
+html[data-theme="dark"] [data-component-item="frame"] img[class*="dark:block"],
+.dark .frame img[class*="dark:mint-block"],
+.dark [data-component-item="frame"] img[class*="dark:block"] {
+  display: block !important;
 }
 
 [data-layout-item="navbar-primary"],
