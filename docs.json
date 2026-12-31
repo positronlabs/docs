@@ -3,18 +3,28 @@
   "theme": "mint",
   "name": "Positron Flux",
   "colors": {
-    "primary": "#00a9e8",
-    "light": "#33c3ef",
-    "dark": "#0090c8"
+    "primary": "#00A9E8",
+    "light": "#33C3EF",
+    "dark": "#0088BB"
   },
   "fonts": {
     "heading": {
-      "family": "Lato",
-      "weight": 700
+      "family": "DM Sans",
+      "weight": 600
     },
     "body": {
-      "family": "Lato",
+      "family": "DM Sans",
       "weight": 400
+    }
+  },
+  "appearance": {
+    "default": "dark",
+    "strict": false
+  },
+  "background": {
+    "color": {
+      "dark": "#0D1117",
+      "light": "#F5F7FA"
     }
   },
   "favicon": "/favicon.svg",
