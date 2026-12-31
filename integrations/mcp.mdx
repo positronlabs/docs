@@ -1,0 +1,111 @@
+---
+title: "MCP server"
+description: "Connect AI assistants and MCP clients to Positron Flux with the Model Context Protocol server."
+---
+
+You can connect AI assistants and MCP clients to Positron Flux through the Model Context Protocol (MCP) server. The server exposes organization data and actions as tools that a client can call.
+
+## Endpoint and authentication
+
+The Streamable HTTP MCP endpoint is `https://app.positronflux.com/mcp`. The transport is stateless HTTP.
+
+Authenticate with OAuth 2.0 Bearer tokens that include the `mcp:use` scope. Clients that support OAuth Protected Resource Metadata discover authorization settings automatically at `/.well-known/oauth-protected-resource/mcp`.
+
+Tool visibility and execution match your Positron Flux organization role. The roles are `Owner`, `Admin`, `Member`, and `Billing`.
+
+## Recommended workflow
+
+Start every session with `list_workspaces`. That tool returns the exact `org` and `product` selectors. Pass those exact values to other tools.
+
+Confirm destructive or user-facing changes before you invoke a mutating tool. Those changes include sending invitations, opening surveys, starting experiments, and modifying access.
+
+## Available tools
+
+Positron Flux exposes 45 MCP tools.
+
+### Workspaces and metrics
+
+| Tool |
+| --- |
+| `list_workspaces` |
+| `list_metrics` |
+| `query_metric` |
+| `analyze_metric` |
+
+Use these tools with [Metrics Explorer](/measure/metrics-explorer) when you inspect a metric in the app.
+
+### Reports
+
+| Tool |
+| --- |
+| `list_reports` |
+| `generate_report` |
+| `get_report` |
+| `read_report` |
+
+See [Reports](/measure/reports) for the in-app reporting flow.
+
+### Surveys
+
+| Tool |
+| --- |
+| `list_surveys` |
+| `create_survey` |
+| `update_survey` |
+| `send_survey` |
+| `close_survey` |
+| `get_survey_results` |
+
+See [Surveys](/measure/surveys) for how drafts, invitations, and results work in the app.
+
+### Tools and bindings
+
+| Tool |
+| --- |
+| `list_tools` |
+| `get_tool` |
+| `create_tool_activation` |
+| `configure_tool` |
+| `toggle_tool` |
+| `list_tool_bindings` |
+| `add_tool_binding` |
+| `remove_tool_binding` |
+| `list_tool_triggers` |
+| `list_tool_trigger_apps` |
+| `list_tool_trigger_resources` |
+| `get_tool_trigger_fields` |
+| `get_tool_trigger_field_choices` |
+| `list_tool_outputs` |
+| `list_tool_output_apps` |
+| `get_tool_output_fields` |
+| `get_tool_output_field_choices` |
+| `list_tool_settings_fields` |
+| `get_tool_settings_field_choices` |
+
+See [Tools](/improve/tools) for how tools, bindings, triggers, and outputs work in the app.
+
+### Experiments
+
+| Tool |
+| --- |
+| `list_experiments` |
+| `get_experiment` |
+| `create_experiment` |
+| `update_experiment` |
+| `cancel_experiment` |
+
+See [Experiment Workbench](/improve/experiments) for the in-app experiment flow.
+
+### Members and invites
+
+| Tool |
+| --- |
+| `list_members` |
+| `list_invite_candidates` |
+| `invite_member` |
+| `resend_invite` |
+| `revoke_invite` |
+| `change_member_role` |
+| `remove_member` |
+
+See [Members](/configuration/members) for contributors, users, and invitations in the app.
