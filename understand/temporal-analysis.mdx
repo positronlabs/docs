@@ -1,0 +1,47 @@
+---
+title: "Temporal Analysis"
+description: "Choose a target metric, read daily lag correlations, and open a pairwise comparison at the strongest lag."
+---
+
+You open Temporal Analysis when you need to see how secondary metrics move before and after a target. Go to **Understand** > **Analytics** > **Temporal Analysis** in the left sidebar. The page heading is **Temporal Analysis**. The current product name appears as the subtitle under that heading.
+
+Before you pick a target, the page shows **No target selected**.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/temporal-analysis-light.png" alt="Temporal Analysis with Target set to Deployment Frequency, Last quarter and All teams filters, and a lag table with Metric, Correlation by lag (daily), and Strongest columns." />
+  <img className="hidden dark:block" src="/images/temporal-analysis-dark.png" alt="Temporal Analysis with Target set to Deployment Frequency, Last quarter and All teams filters, and a lag table with Metric, Correlation by lag (daily), and Strongest columns." />
+</Frame>
+
+## Choose a target
+
+Pick a headline metric from **Target**. The options are:
+
+- **Deployment Frequency**
+- **Lead Time for Changes**
+- **Change Failure Rate**
+- **Mean Time to Recovery**
+- **Uptime**
+
+Configured SLIs also appear as **Target** options. See [SLIs and SLOs](/measure/slis-and-slos).
+
+Narrow the view with the time range filter, for example **Last quarter**, and the **Team** filter.
+
+## Read the lag table
+
+After you choose a target, Positron Flux lists secondary metrics that have enough overlapping data. The table has three columns:
+
+- **Metric** shows the stage icon, metric name, and unit.
+- **Correlation by lag (daily)** shows a small line chart of daily lags from `-7` through `+7`. A dashed vertical line marks the strongest lag.
+- **Strongest** shows the signed correlation and the lag in days. The lag can be negative, `0 d`, or positive.
+
+A negative lag means the secondary metric moved before the target. A lag of `0 d` means the two series lined up on the same day. A positive lag means the secondary metric moved after the target.
+
+## Investigate a lead
+
+Select any value in **Strongest** to open the pairwise metric comparison. That view opens pre-set to the exact lag from the table.
+
+Temporal lag shows sequence in time. It does not prove causation. Inspect the surrounding data in [Metrics Explorer](/measure/metrics-explorer) before you act. Compare several metrics at once in [Correlation Matrix](/understand/correlation-matrix).
+
+## Next steps
+
+Return to [Analytics](/understand/analytics) for the overview of both analysis views. Open a full pairwise matrix in [Correlation Matrix](/understand/correlation-matrix). Plot the underlying series in [Metrics Explorer](/measure/metrics-explorer).

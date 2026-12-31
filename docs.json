@@ -47,9 +47,13 @@
         "group": "Measure",
         "pages": [
           "improve/dashboard",
+          "measure/metrics-explorer",
+          "measure/metrics-catalog",
+          "measure/slis-and-slos",
           "measure/reports",
+          "measure/report-types-and-schedules",
           "measure/surveys",
-          "measure/metrics-explorer"
+          "measure/survey-instruments"
         ]
       },
       {
@@ -58,7 +62,9 @@
           "understand/department-health",
           "understand/teams-health",
           "understand/ai-usage",
-          "understand/analytics"
+          "understand/analytics",
+          "understand/correlation-matrix",
+          "understand/temporal-analysis"
         ]
       },
       {
@@ -66,7 +72,9 @@
         "pages": [
           "improve",
           "improve/tools",
+          "improve/tool-catalog",
           "improve/experiments",
+          "improve/running-experiments",
           "improve/badges"
         ]
       },
@@ -74,8 +82,10 @@
         "group": "Configuration",
         "pages": [
           "configuration/products",
+          "configuration/pipelines",
           "configuration/teams",
           "configuration/members",
+          "configuration/contributor-mapping",
           "configuration/billing",
           "configuration/subscription"
         ]

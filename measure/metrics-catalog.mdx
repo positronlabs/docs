@@ -1,0 +1,152 @@
+---
+title: "Metrics catalog"
+description: "Complete reference for the 75 delivery metrics in Positron Flux, including 4 headline DORA metrics and 71 secondary metrics."
+---
+
+Positron Flux tracks 75 delivery metrics for each product. Four of those metrics are the headline DORA metrics. The other 71 are secondary metrics that explain how work moves through planning, coding, build, test, deploy, monitor, respond, and communicate.
+
+Use this catalog when you need the unit and definition of a metric. Plot a metric over time in [Metrics Explorer](/measure/metrics-explorer). Read the headline view in [Reading the Dashboard](/improve/dashboard). Bind the connectors that feed these metrics on [Pipelines](/configuration/pipelines).
+
+Units below match the catalog that [Metrics Explorer](/measure/metrics-explorer) uses when you add a metric.
+
+## Headline DORA metrics (4)
+
+These four metrics summarize delivery speed and stability. Higher **Deployment Frequency** is better. Lower **Lead Time for Changes**, **Change Failure Rate**, and **Mean Time to Recovery** are better.
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| Deployment Frequency | `deploys/day` | Count of completed deployments. |
+| Lead Time for Changes | `hours` | Average time from the first commit on a change to the deploy that puts that change in production. |
+| Change Failure Rate | `%` | Share of completed deployments that failed or were reverted, reported as a percentage. |
+| Mean Time to Recovery | `minutes` | Time to restore service after a failed deployment. |
+
+## Pull requests and code review (11)
+
+These metrics describe pull request size, review delay, and collaboration on changes.
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| Average PR Size | `lines` | Lines changed (additions plus deletions) on each pull request. |
+| PR Review Wait Time | `minutes` | Average elapsed minutes from pull request creation to the first review by someone other than the author or a bot. |
+| Review Iterations per PR | `iterations` | Count of approved and changes-requested review events per pull request, excluding bot reviewers. |
+| Merge Conflicts | `count` | Pull requests that cannot merge because they have conflicts. |
+| PR Cycle Time | `hours` | Time between a merged pull request's creation and merge. |
+| Lines Added per PR | `lines` | Average lines added per merged pull request, grouped by merge date. |
+| Lines Removed per PR | `lines` | Average lines removed per merged pull request, grouped by merge date. |
+| Comments per PR | `comments` | Average comments per merged pull request, grouped by merge date. GitHub counts issue comments only and excludes review comments. GitLab includes all non-system notes, including diff discussions. Azure DevOps, Bitbucket, and Harness include inline comments. These differences come from each provider API. |
+| Files Changed per PR | `files` | Average files changed per merged pull request, grouped by merge date. |
+| PR Participants | `people` | Average distinct participants (author, committers, reviewers, and commenters) per merged pull request, grouped by merge date. |
+| Active Branch Count | `branches` | Count of all branches at the time of measurement. |
+
+## Commits and coding activity (7)
+
+These metrics describe how often people commit and how coding time is spent. Positron Flux measures teams. It does not rank or score individual developers.
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| Commit Frequency | `events/day` | Count of non-merge commits on a given day. |
+| Weekend Commits | `commits` | Number of commits that fall on Saturday or Sunday. |
+| Coding Hours | `hours` | Total coding time per day, measured by IDE plugins. |
+| Project Diversity | `count` | Distinct projects touched per day. This is a proxy for context switching. |
+| Weekend Coding | `hours` | Coding time on Saturday and Sunday. |
+| Focus Time Ratio | `%` | Percentage of time available for uninterrupted work. |
+| Meeting Load | `h/week` | Time spent in meetings. |
+
+## CI/CD, build, and test (9)
+
+These metrics describe pipeline speed and quality.
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| Build Time | `sec` | Duration of CI build workflow runs from start to completion. |
+| Build Queue Time | `sec` | Time between workflow creation and the start of the run. |
+| Pipeline Duration | `sec` | Average workflow run duration across build, test, and deploy stages. |
+| Build Pipeline Success Rate | `rate` | Success rate of build pipeline runs, excluding skipped and cancelled runs. |
+| Test Pass Rate | `%` | Percentage of tests that pass. |
+| Test Time | `sec` | Duration of test workflow runs from start to completion. |
+| Test Pipeline Success Rate | `rate` | Success rate of test pipeline runs, excluding skipped and cancelled runs. |
+| Test Coverage | `%` | Percentage of code covered by automated tests. |
+| New Code Coverage | `%` | Percentage of lines a pull request adds or changes that its tests cover, taken from the latest SonarQube analysis of that pull request. |
+
+## Deployments and feature flags (6)
+
+These metrics describe production deploys, rollbacks, and feature flag inventory.
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| Deployment Success Rate | `events` | Complete deployment workflow runs that finished with a success conclusion. |
+| Deploy Time | `sec` | Duration of deployment workflow runs from start to completion. |
+| Rollback Frequency | `event` | Revert commits matched by message or hash. |
+| Feature Flag Count | `flags` | Total non-archived feature flags in the bound project, sampled over time. |
+| Average Feature Flag Age | `days` | Mean age in days of all non-archived feature flags. |
+| Feature Flag Flips | `flips` | Count of feature flag state changes (turn on or turn off) per day. |
+
+## Incidents and security (11)
+
+These metrics describe incident response and vulnerability handling. **Mean Time to Recovery** needs incident data. Bind an incident connector on [Pipelines](/configuration/pipelines) when that headline metric has no data.
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| Time to First Alert | `min` | Time between incident start and the first alert firing. |
+| Alert-to-Acknowledgment Time | `min` | Time between alert firing and human acknowledgment. |
+| Incident Count by Severity | `incidents` | Incidents created over a given severity level. |
+| On-call Load | `incidents/person` | Average count of pages or incidents assigned per on-call person. |
+| Postmortem Completion Rate | `%` | Percentage of resolved incidents above a severity threshold that have a completed or linked postmortem. |
+| Dependency Vulnerability Count | `vulnerabilities` | Number of vulnerability alerts over a given threshold at the time of measuring. |
+| Vulnerabilities Found | `vulnerabilities` | New vulnerability alerts found per day across the bound security scans. |
+| Vulnerabilities Closed | `vulnerabilities` | Vulnerability alerts fixed or dismissed per day. |
+| Open Vulnerabilities | `vulnerabilities` | Vulnerability alerts open at the end of each day. |
+| Average Open Vulnerability Age | `days` | Mean age in days of vulnerability alerts still open at the end of each day. |
+| Average Vulnerability Age at Close | `days` | Mean age in days, from found to closed, of vulnerability alerts closed each day. |
+
+## Work management and bugs (7)
+
+These metrics describe work in progress, ticket flow, and bug handling.
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| Work-in-Progress Count | `items` | Number of items currently being worked on. |
+| Cycle Time | `days` | Time from work start to completion. |
+| Ticket Age in Review States | `h` | How long tickets spend waiting for review or approval. |
+| Bug Count | `bugs` | Number of new bugs created per day. |
+| Bug Cycle Time | `days` | Time from bug activation to resolution. |
+| Bug Lead Time | `days` | Time from bug creation to resolution. |
+| Bug Age | `h` | Age of open bugs in hours. |
+
+## AI coding and usage (9)
+
+These metrics describe AI-assisted coding activity and cost. Review the product view of adoption and spend on [AI Usage](/understand/ai-usage).
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| AI Code Acceptance Rate | `rate` | Percentage of AI-suggested code completions accepted per day. |
+| Active AI Users | `developers` | Distinct developers with AI-assisted coding activity per day. |
+| AI Lines Accepted | `lines` | Lines of code accepted from AI suggestions per day. |
+| AI Chat Turns | `turns` | User-initiated interactions with AI chat surfaces per day. |
+| AI Credits Used | `credits` | AI credits consumed per day. |
+| AI Prompt Events | `count` | AI prompt events (completions) per developer per day, from providers that report completion counts. |
+| AI Token Usage | `million tokens` | Total tokens consumed per developer per day from AI coding tools. |
+| AI API Cost | `USD` | Estimated daily cost of AI API usage per developer. |
+| AI Cache Hit Rate | `%` | Percentage of prompt tokens served from cache. |
+
+## Communication and team health (11)
+
+These metrics describe chat activity and survey-based team health. Survey scores such as **Psychological Safety Score**, **eNPS**, **Platform Satisfaction Score**, and **Experimentation Freedom Score** come from closed surveys. See [Survey instruments and results](/measure/survey-instruments).
+
+| Metric | Unit | What it measures |
+| --- | --- | --- |
+| Message Volume | `/day` | Messages per day in the monitored channel. |
+| Active Users | `count` | Unique users posting per day. |
+| Thread Rate | `%` | Percentage of messages that receive thread replies. |
+| Reaction Rate | `%` | Percentage of messages that receive reactions. |
+| Weekend Rate | `%` | Percentage of messages on Saturday or Sunday. |
+| Response Time | `hrs` | Median time to first thread reply. |
+| Emoji Coefficient | `index` | Custom emoji in the workspace divided by the square root of eligible members. |
+| Psychological Safety Score | `pts` | Team sense of safety to take risks and speak up. |
+| eNPS | `pts` | Employee Net Promoter Score. Measures team satisfaction and likelihood to recommend. |
+| Platform Satisfaction Score | `pts` | Satisfaction with the internal developer platform. |
+| Experimentation Freedom Score | `pts` | Ability to experiment and try new approaches. |
+
+## Next steps
+
+Plot any of these metrics in [Metrics Explorer](/measure/metrics-explorer). Start from the headline view in [Reading the Dashboard](/improve/dashboard). Bind the pipeline resources that feed each stage on [Pipelines](/configuration/pipelines).

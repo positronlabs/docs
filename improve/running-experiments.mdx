@@ -1,0 +1,80 @@
+---
+title: "Running experiments and reading results"
+description: "Design a Positron Flux experiment, follow its lifecycle and locks, and read baseline, experiment, and advanced results."
+---
+
+You use this page when you need to run an experiment and read the result. Start and find experiments in [Experiment Workbench](/improve/experiments). This page covers design, lifecycle, locks, and how to read the experiment detail page.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/experiment-detail-light.png" alt="Concluded experiment detail with Metric, Tool, Expected direction, Baseline window, Experiment window, Overall verdict All success criteria (AND) Inconclusive, Advanced results, and Experimental Data comparing baseline and experiment." />
+  <img className="hidden dark:block" src="/images/experiment-detail-dark.png" alt="Concluded experiment detail with Metric, Tool, Expected direction, Baseline window, Experiment window, Overall verdict All success criteria (AND) Inconclusive, Advanced results, and Experimental Data comparing baseline and experiment." />
+</Frame>
+
+## Design and start an experiment
+
+Start from **New experiment** on [Experiment Workbench](/improve/experiments). You can also start from **New experiment** on a tool's configuration page in [Tools](/improve/tools).
+
+Choose the tool configuration change you want to test. Define one or more success criteria. Each criterion names a metric and an expected direction, either increase or decrease.
+
+Run the experiment immediately with a historical baseline, or schedule a future baseline. Each baseline and experiment window is at least 7 days.
+
+## Follow the lifecycle and locks
+
+Experiments move through these statuses:
+
+- **Scheduled**
+- **Baseline**
+- **Running**
+- **Finalizing**
+- **Concluded**
+- **Cancelled**
+
+While an experiment is active after switchover, the tool's configuration and schedule are locked so the result stays clean.
+
+Cancelling an experiment restores the pre-experiment configuration and external webhooks if switchover already occurred.
+
+## Read experiment results
+
+The summary card shows:
+
+- **Metric**
+- **Tool**
+- **Expected direction**
+- **Baseline window**
+- **Experiment window**
+- **Overall verdict**
+
+When an experiment has more than one success criterion, **Overall verdict** uses **All success criteria (AND)**. A concluded experiment can show a verdict such as **Inconclusive**.
+
+### Experimental Data
+
+Each success-criterion metric has an **Experimental Data** section. The table compares **BASELINE** and **EXPERIMENT** across:
+
+- **Observations**
+- **Mean**
+- **Standard Deviation**
+- **Standard Error**
+
+A violin plot sits beside the table when each window has enough daily observations.
+
+### Results
+
+The **Results** section reports:
+
+- **Verdict**
+- **Change**
+- **95% Confidence Interval**
+- **p-value**
+- **Effect size (Cohen's d)**
+
+### Advanced results
+
+Select **Advanced results** to compare every measurable **Primary**, **Secondary**, and **SLI** metric between the baseline and experiment windows. Values appear as a mean plus or minus standard deviation. Positron Flux reports a change only when `p <= 0.01`.
+
+## Share the result
+
+Generate an **Experiment report** from [Reports](/measure/reports) when you need a PDF summary of a concluded experiment. See [Report types, schedules, and sharing](/measure/report-types-and-schedules).
+
+## Next steps
+
+Find experiments in [Experiment Workbench](/improve/experiments). Configure the tool you want to test on [Tools](/improve/tools). Share a concluded result with [Report types, schedules, and sharing](/measure/report-types-and-schedules).

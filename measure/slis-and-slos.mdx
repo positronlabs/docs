@@ -1,0 +1,54 @@
+---
+title: "SLIs and SLOs"
+description: "Configure product service-level indicators, read SLI status, and see where those targets appear in Positron Flux."
+---
+
+You open SLI Configuration when you need to set service-level indicators for the current product. Go to **Configuration** > **Products** > **SLIs** in the left sidebar. The page heading is **SLI Configuration**. The current product name appears as the subtitle under that heading.
+
+SLIs are product-wide. They are not filtered by team. Bind a monitoring connector to the Monitor stage on [Pipelines](/configuration/pipelines) before you add an SLI. Install or reconnect that connector on [Connections](/connections).
+
+<Frame>
+  <img className="block dark:hidden" src="/images/slis-light.png" alt="SLI Configuration with Healthy, Warning, Error, and No Data summary cards, 1 / 10 SLIs configured, Add SLI, and a table row for Uptime with target >= 99.9% and Healthy status." />
+  <img className="hidden dark:block" src="/images/slis-dark.png" alt="SLI Configuration with Healthy, Warning, Error, and No Data summary cards, 1 / 10 SLIs configured, Add SLI, and a table row for Uptime with target >= 99.9% and Healthy status." />
+</Frame>
+
+## Read the summary cards
+
+Four summary cards at the top group configured SLIs by status:
+
+- **Healthy**
+- **Warning**
+- **Error**
+- **No Data**
+
+The page also shows how many SLIs are configured against the product limit, for example **1 / 10 SLIs configured**. Each product supports up to 10 SLIs. Select **Add SLI** to create another indicator while the product is under that limit.
+
+## Read the SLI table
+
+Configured SLIs appear in a table with these columns:
+
+- **Service**
+- **SLI Name**
+- **Target**, for example `>= 99.9%`
+- **Latest**
+- **Updated**
+- **Status**
+- **Actions**, with **Edit** and **Delete**
+
+Select **Edit** to change an SLI. Select **Delete** to remove it.
+
+## Where SLIs appear
+
+Configured SLIs show up in several product views.
+
+On [Reading the Dashboard](/improve/dashboard), an SLI such as **Uptime** appears with the headline metrics when observability data is connected.
+
+On an individual product tab in [Department health](/understand/department-health), **Uptime** appears in the **Status** section when observability data is connected.
+
+In [Temporal Analysis](/understand/temporal-analysis), configured SLIs appear as **Target** options alongside the headline DORA metrics.
+
+On [AI Usage](/understand/ai-usage), you can choose an SLI such as **Uptime** as the delivery **Outcome**.
+
+## Next steps
+
+Manage products on [Products](/configuration/products). Bind the Monitor stage on [Pipelines](/configuration/pipelines). Install or reconnect monitoring connectors on [Connections](/connections).
