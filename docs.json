@@ -47,6 +47,8 @@
         "group": "Measure",
         "pages": [
           "improve/dashboard",
+          "measure/reports",
+          "measure/surveys",
           "measure/metrics-explorer"
         ]
       },
@@ -64,7 +66,25 @@
         "pages": [
           "improve",
           "improve/tools",
-          "improve/experiments"
+          "improve/experiments",
+          "improve/badges"
+        ]
+      },
+      {
+        "group": "Configuration",
+        "pages": [
+          "configuration/products",
+          "configuration/teams",
+          "configuration/members",
+          "configuration/billing",
+          "configuration/subscription"
+        ]
+      },
+      {
+        "group": "Integrations",
+        "pages": [
+          "integrations/connector-catalog",
+          "integrations/mcp"
         ]
       }
     ]

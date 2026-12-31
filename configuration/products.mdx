@@ -1,0 +1,37 @@
+---
+title: "Products"
+description: "Manage products, map delivery pipelines, and configure service-level indicators."
+---
+
+You open Products when you need to manage the products in your organization. Go to **Configuration** > **Products** in the left sidebar. From there you can open **All products**, **Pipelines**, and **SLIs**.
+
+Each product has its own delivery pipeline and metrics.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/products-light.png" alt="Pipeline Configuration with DEV stages Plan, Code, Build, and Test, OPS stages Deploy, Monitor, Respond, and Communicate, bound connector cards, and empty slots with a plus action." />
+  <img className="hidden dark:block" src="/images/products-dark.png" alt="Pipeline Configuration with DEV stages Plan, Code, Build, and Test, OPS stages Deploy, Monitor, Respond, and Communicate, bound connector cards, and empty slots with a plus action." />
+</Frame>
+
+## All products
+
+**All products** lists each product in your organization.
+
+The table includes **PRODUCT**, **SLUG**, **STATUS**, and **ACTIONS**. Use **Edit** or **Disable** on a row. Select **Add product** to create a product.
+
+## Pipelines
+
+**Pipelines** maps connected tool resources into delivery stages. Two loops are separated by **Merged change reaches production**.
+
+**DEV** is the inner loop. Its stages are **Plan**, **Code**, **Build**, and **Test**.
+
+**OPS** is the outer loop. Its stages are **Deploy**, **Monitor**, **Respond**, and **Communicate**.
+
+Bound slots appear as cards that show the connector and resource. Empty slots show a `+` action. Select that action to bind a connector resource.
+
+## SLIs
+
+**SLIs** is where you configure service-level indicators for the product.
+
+## Next steps
+
+Install connectors on [Connections](/connections). Read headline delivery metrics in [Reading the Dashboard](/improve/dashboard). Bind pipeline resources during first-time setup in [Onboarding](/onboarding).
