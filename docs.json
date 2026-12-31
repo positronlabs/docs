@@ -10,11 +10,11 @@
   "fonts": {
     "heading": {
       "family": "DM Sans",
-      "weight": 600
+      "weight": 300
     },
     "body": {
       "family": "DM Sans",
-      "weight": 400
+      "weight": 300
     }
   },
   "appearance": {
