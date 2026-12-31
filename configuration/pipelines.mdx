@@ -1,0 +1,56 @@
+---
+title: "Pipelines"
+description: "Map connector resources into the eight Positron Flux delivery stages, and see how unbound stages affect metrics."
+---
+
+You open Pipelines when you need to bind connected tool resources to a product's delivery stages. Go to **Configuration** > **Products** > **Pipelines** in the left sidebar. The page heading is **Pipeline Configuration**. The current product name appears as the subtitle under that heading.
+
+Each product has its own pipeline. Binding resources per product keeps metrics isolated across multiple products. Manage the product list on [Products](/configuration/products). Install connectors on [Connections](/connections).
+
+The page shows how many slots are bound, for example **13 / 16 slots bound**.
+
+## Read the two delivery loops
+
+Two loops are separated by **Merged change reaches production**. The pipeline has 8 stages and 16 slots.
+
+**DEV** is the inner loop:
+
+| Stage | Slots | What you bind |
+| --- | --- | --- |
+| Plan | 1 | Project management |
+| Code | 3 | Source control, AI coding, and developer experience |
+| Build | 2 | CI and quality |
+| Test | 4 | CI tests, coverage, security scanning, and issue tracking |
+
+**OPS** is the outer loop:
+
+| Stage | Slots | What you bind |
+| --- | --- | --- |
+| Deploy | 3 | CD, feature flags, and cloud or hosting |
+| Monitor | 1 | Observability or uptime |
+| Respond | 1 | Incident management |
+| Communicate | 1 | Team chat |
+
+## Bind a slot
+
+A bound slot appears as a card. The card shows the connector and the bound resource, such as a repository, project, channel, or environment.
+
+An empty slot shows the slot name and a `+` action. Select that action to bind a connector resource.
+
+Select a bound card when you need to change or clear that binding.
+
+## What happens when a stage is unbound
+
+Positron Flux measures the stages that have bindings and data.
+
+If Deploy has no binding, [Reading the Dashboard](/improve/dashboard) shows **No deployment source** on **Latest Deployments**. Bind a continuous deployment connector to the Deploy stage.
+
+If Respond has no binding, **Mean Time to Recovery** stays unmeasured. That headline metric needs incident data.
+
+If Monitor has no binding, **Uptime** stays unmeasured. That metric needs observability data. You also cannot add an SLI until a monitoring connector is bound to Monitor. See [SLIs and SLOs](/measure/slis-and-slos).
+
+Secondary metrics follow the same rule. A metric in the [Metrics catalog](/measure/metrics-catalog) stays empty until the connector that feeds it is installed and bound.
+
+## Next steps
+
+Manage products on [Products](/configuration/products). Install or reconnect connectors on [Connections](/connections). Look up metric definitions in the [Metrics catalog](/measure/metrics-catalog).

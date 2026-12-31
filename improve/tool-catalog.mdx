@@ -1,0 +1,63 @@
+---
+title: "Tool catalog"
+description: "Reference for the 16 live improvement tools in Positron Flux, grouped by catalog tab, plan, and purpose."
+---
+
+This page lists the 16 live improvement tools in Positron Flux. Browse and configure those tools on [Tools](/improve/tools). Plan availability is **Community** or **Pro**. Compare plans on [Subscription](/configuration/subscription).
+
+Select **Add a tool** on [Tools](/improve/tools) to browse the catalog. The catalog tabs are **Pull Requests**, **Pipeline**, **Source Control**, **Work Mgmt**, and **Gamification**.
+
+Each configured tool uses three columns on its configuration page:
+
+- **INPUTS** attach the source data stream, such as a repository pull request list.
+- **TOOL** holds the enable toggle and tool-specific settings.
+- **OUTPUTS** send the result, such as a pull request comment or a chat message.
+
+## Pull Requests (5)
+
+| Tool | Plan | What it does |
+| --- | --- | --- |
+| PR Size Checker | Community | Warns or blocks merge when pull requests exceed configurable line thresholds, and suggests splitting. |
+| Branch Naming Enforcer | Community | Validates that branch names match team conventions, such as `feat/`, `fix/`, or `chore/`. |
+| Commit Message Linter | Community | Enforces conventional commit formats and rejects vague messages. |
+| PR Title Linter | Community | Enforces configurable pull request title regex rules, including a ticket-reference pattern. |
+| PR Description Linter | Community | Enforces configurable pull request description rules, including a required ticket-reference pattern, minimum length, forbidden placeholders, and unchecked checklists. |
+
+## Pipeline (1)
+
+| Tool | Plan | What it does |
+| --- | --- | --- |
+| Deploy Queue Visualizer | Pro | Shows pending deployments and their position in the release pipeline. |
+
+## Source Control (5)
+
+| Tool | Plan | What it does |
+| --- | --- | --- |
+| Stale Branch Reminder | Pro | Flags branches that have not been updated and prompts merge or deletion. |
+| Long-Lived Branch Detector | Pro | Warns about unmerged branches whose age exceeds a configurable threshold, including branches with open pull requests. |
+| Reviewer Nudge | Pro | Reminds assigned reviewers whose review is still outstanding past the SLA, with a per-reviewer cooldown. |
+| Draft PR Nudger | Pro | Reminds developers to convert draft pull requests to ready-for-review after inactivity. |
+| Dependency Update Bot | Pro | Automates dependency updates with grouped pull requests and configurable merge rules. |
+
+## Work Mgmt (2)
+
+| Tool | Plan | What it does |
+| --- | --- | --- |
+| Stale Ticket Reminder | Pro | Flags tickets stuck in a state too long and notifies assignees. |
+| WIP Limit Enforcer | Pro | Checks in-progress work items or open pull requests against the configured limit. Work items and pull requests are counted separately. The count is per selected team, or shared across the bound resource when no teams are selected. |
+
+## Gamification (3)
+
+| Tool | Plan | What it does |
+| --- | --- | --- |
+| Dungeon Master | Pro | Delivers achievement badges, prizes, and milestone announcements. |
+| Wheel of Blame | Community | Assigns a randomized prompt that supports a blameless culture. |
+| Chat Auto-Responder | Community | Replies to a configured chat phrase with a line from a configurable list. |
+
+## Measure a tool change
+
+Select **New experiment** on a tool's configuration page to track a settings change as a structured before-and-after measurement. Review those experiments in [Experiment Workbench](/improve/experiments). See [Running experiments and reading results](/improve/running-experiments) for the experiment lifecycle and result fields.
+
+## Next steps
+
+Configure a tool on [Tools](/improve/tools). Check whether a change moved the metric you care about in [Running experiments and reading results](/improve/running-experiments). Compare Community and Pro tool access on [Subscription](/configuration/subscription).

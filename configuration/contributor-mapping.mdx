@@ -1,0 +1,54 @@
+---
+title: "Contributor mapping and roles"
+description: "Map contributor accounts across connected tools, resolve unmapped activity, and manage Positron Flux app users and roles."
+---
+
+You open contributor mapping when you need Positron Flux to attribute activity to the right people. Go to **Configuration** > **Members** in the left sidebar, then open **Contributor mapping**. Manage the parent page on [Members](/configuration/members).
+
+<Frame>
+  <img className="block dark:hidden" src="/images/contributor-mapping-light.png" alt="Contributor mapping with Developers and Marketing team sections, columns for Positron Flux, GitHub, Slack, Google Workspace, and Linear, Add account cells, and a horizontal scroll for more tools." />
+  <img className="hidden dark:block" src="/images/contributor-mapping-dark.png" alt="Contributor mapping with Developers and Marketing team sections, columns for Positron Flux, GitHub, Slack, Google Workspace, and Linear, Add account cells, and a horizontal scroll for more tools." />
+</Frame>
+
+## Why contributor mapping matters
+
+Positron Flux attributes commits, pull requests, tickets, chat activity, and AI usage across tools to canonical contributors. Accurate mapping keeps team-level metrics correct.
+
+Positron Flux measures teams. It does not rank or score individual developers. Assign contributors to teams on [Teams](/configuration/teams).
+
+## Map and unlink accounts
+
+Contributors are grouped in collapsible team sections, such as **Developers** and **Marketing**. Each section shows the contributor count.
+
+The mapping table has a **Contributor** column, then one column for each connected tool. Those tools can include **Positron Flux**, **GitHub**, **Slack**, **Google Workspace**, **Linear**, and **Better Stack**. Scroll horizontally when more tool columns are present.
+
+A linked account appears as a chip. Select **Unlink** (`×`) on the chip to remove that mapping.
+
+An empty cell shows **Add account**. Type to use autosuggest, then pick the matching account.
+
+## Resolve unmapped accounts
+
+Under **Unmapped accounts**, Positron Flux lists activity that is not yet attributed to a contributor. Accounts are grouped by tool.
+
+Select **Create Contributor** to create a contributor from an unmapped account. You can also link that account to an existing contributor.
+
+## Manage app users and roles
+
+Open the **Users** tab to manage people who can sign in to Positron Flux.
+
+Organization roles are:
+
+- **Owner**
+- **Admin**
+- **Member**
+- **Billing**
+
+Select **Invite user** to send an invitation. Inspect **Joined**, **Last Active**, and **Linked Contributor** on each row.
+
+Open the **Invites** tab to track pending invitations.
+
+The same roles control tool visibility on the [MCP server](/integrations/mcp).
+
+## Next steps
+
+Review contributors, users, and invites on [Members](/configuration/members). Assign people to canonical teams on [Teams](/configuration/teams). Connect an assistant through the [MCP server](/integrations/mcp).

@@ -1,0 +1,53 @@
+---
+title: "Correlation Matrix"
+description: "Build a metric correlation matrix, read signed coefficients, and drill into a pairwise comparison."
+---
+
+You open Correlation Matrix when you need to compare how metrics move together. Go to **Understand** > **Analytics** > **Correlation Matrix** in the left sidebar. The page heading is **Correlation Matrix**. The current product name appears as the subtitle under that heading.
+
+Before you pick any metrics, the page shows **No metrics selected**.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/correlation-matrix-light.png" alt="Correlation Matrix with Add metric, Last quarter and All teams filters, and a 4 by 4 matrix of Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery." />
+  <img className="hidden dark:block" src="/images/correlation-matrix-dark.png" alt="Correlation Matrix with Add metric, Last quarter and All teams filters, and a 4 by 4 matrix of Deployment Frequency, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery." />
+</Frame>
+
+## Build and share a matrix
+
+Select **Add metric** to open the metric picker. Type into **Filter metrics...** to narrow the list by name. Pick the metrics you want to compare.
+
+Filter the window with the time range control, for example **Last quarter**. Use the **Team** filter to choose **All teams** or a specific team.
+
+Selected metrics and filters are stored in the URL. You can bookmark or share the exact view.
+
+## Read the matrix
+
+The matrix is a symmetric N×N grid. The diagonal cells stay blank because a metric is not compared with itself. Each off-diagonal cell shows a signed correlation coefficient for that pair.
+
+Hover any cell to highlight its row and column. The tooltip shows the exact pair.
+
+A positive coefficient means the two metrics tend to rise together. A negative coefficient means one tends to rise while the other falls.
+
+## Drill into a pair
+
+Select any cell to open the pairwise comparison view.
+
+The scatter plot shows one point per week by default. Pale points are oldest. Dark points are latest. Switch granularity with **Day** or **Week**.
+
+Set **Lag** in days when you want to compare one metric with the other metric that many days later. Select **Find best alignment** to search for the lag with the strongest relationship.
+
+The side panel shows:
+
+- **CORRELATION (WEEKLY)**, or **CORRELATION (DAILY)** when you switch to day granularity
+- **UNIT**
+- **TOOLS THAT CAN MOVE THESE METRICS**, when Positron Flux has matching tools
+
+Open a listed tool from that panel, or browse the catalog on [Tools](/improve/tools).
+
+## Treat correlations as leads
+
+Treat correlations as leads to investigate, not proof of cause. Inspect the surrounding series in [Metrics Explorer](/measure/metrics-explorer) before you change a process. Use [Temporal Analysis](/understand/temporal-analysis) when you need to see how secondary metrics move before or after a target.
+
+## Next steps
+
+Return to [Analytics](/understand/analytics) for the overview of both analysis views. Compare lag around a target in [Temporal Analysis](/understand/temporal-analysis). Apply a candidate change with a tool from [Tools](/improve/tools).
