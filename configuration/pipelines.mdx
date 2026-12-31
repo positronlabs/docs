@@ -1,61 +1,191 @@
 ---
 title: "Pipelines"
-description: "Map connector resources into the eight Positron Flux delivery stages, and see how unbound stages affect metrics."
+description: "Bind, edit, and remove connector resources on each Positron Flux delivery stage, including repository branch and squash-merge commit settings."
 ---
 
-You open Pipelines when you need to bind connected tool resources to a product's delivery stages. Go to **Configuration** > **Products** > **Pipelines** in the left sidebar. The page heading is **Pipeline Configuration**. The current product name appears as the subtitle under that heading.
+Bind connected tool resources to a product so Positron Flux can measure that product's delivery. Go to **Configuration** > **Products** > **Pipelines** in the left sidebar. Each product has its own pipeline. Switch products from the product switcher in the top bar. Manage the product list on [Products](/configuration/products). Install connectors on [Connections](/connections). See [Connector catalog](/integrations/connector-catalog) for the connector groups Positron Flux supports.
 
-Each product has its own pipeline. Binding resources per product keeps metrics isolated across multiple products. Manage the product list on [Products](/configuration/products). Install connectors on [Connections](/connections).
+Only admins can open this page and change bindings. If you are signed in as a member, ask an admin to bind, edit, or remove a slot.
 
-The page shows how many slots are bound, for example **13 / 16 slots bound**.
+The heading is the active product name. **Pipeline Configuration** sits under that heading. A progress bar on the right shows slot coverage, for example **13 / 16 slots bound**.
 
-<Frame>
-  <img className="block dark:hidden" src="/images/products-light.png" alt="Pipeline Configuration with DEV stages Plan, Code, Build, and Test, OPS stages Deploy, Monitor, Respond, and Communicate, bound connector cards, and empty slots with a plus action." />
-  <img className="hidden dark:block" src="/images/products-dark.png" alt="Pipeline Configuration with DEV stages Plan, Code, Build, and Test, OPS stages Deploy, Monitor, Respond, and Communicate, bound connector cards, and empty slots with a plus action." />
+<Frame caption="Pipeline Configuration for the Positron Flux product, with 13 / 16 slots bound, DEV stages Plan through Test, OPS stages Deploy through Communicate, and empty slots for Developer Experience, Quality, and Incidents.">
+  <img className="block dark:hidden" src="/images/pipelines-overview-light.png" alt="Pipeline Configuration with the Positron Flux product name, 13 / 16 slots bound, DEV inner loop stages Plan, Code, Build, and Test, OPS outer loop stages Deploy, Monitor, Respond, and Communicate, bound connector cards, and empty slots with a plus action." />
+  <img className="hidden dark:block" src="/images/pipelines-overview-dark.png" alt="Pipeline Configuration with the Positron Flux product name, 13 / 16 slots bound, DEV inner loop stages Plan, Code, Build, and Test, OPS outer loop stages Deploy, Monitor, Respond, and Communicate, bound connector cards, and empty slots with a plus action." />
 </Frame>
 
 ## Read the two delivery loops
 
-Two loops are separated by **Merged change reaches production**. The pipeline has 8 stages and 16 slots.
+The pipeline has 8 stages and 16 slots. A divider labeled **Merged change reaches production** separates the two loops.
 
-**DEV** is the inner loop:
+**DEV** is the inner loop. Work moves from planning through code, build, and test.
 
-| Stage | Slots | What you bind |
+**OPS** is the outer loop. Work moves from deploy through monitor, respond, and communicate.
+
+Each stage card shows a bound-slot count, for example **2/3** on **Code**. A bound slot is a card with the connector name and the bound resource. An empty slot shows the slot name and a `+` action.
+
+| Loop | Stage | Slots | Slot names | Example bindings |
+| --- | --- | --- | --- | --- |
+| DEV | Plan | 1 | Project Management | Linear Issues & Projects |
+| DEV | Code | 3 | Repositories, AI Coding, Developer Experience | GitHub Repositories, DeepSeek Usage |
+| DEV | Build | 2 | Continuous Integration, Quality | GitHub Actions |
+| DEV | Test | 4 | Continuous Integration, Quality, Security, Bug Tracking | GitHub Actions, SonarQube Coverage, GitHub Dependabot, Linear Issues & Projects |
+| OPS | Deploy | 3 | Continuous Deployment, Feature Flags, Cloud | GitHub Actions, ConfigCat Feature Flags, DigitalOcean App Platform |
+| OPS | Monitor | 1 | Observability | Better Stack Monitoring |
+| OPS | Respond | 1 | Incidents | Incident management connectors |
+| OPS | Communicate | 1 | Communication | Slack Channels |
+
+**Continuous Integration** and **Quality** each appear on both **Build** and **Test**. Bind the workflow or quality project that matches the stage you are measuring. A build workflow belongs on **Build**. A test workflow or coverage project belongs on **Test**.
+
+Positron Flux measures the slots that have bindings and data. Headline metrics on [Reading the Dashboard](/improve/dashboard) stay empty until the slots that feed them are bound. Secondary metrics in the [Metrics catalog](/measure/metrics-catalog) follow the same rule. Plot a metric over time in [Metrics Explorer](/measure/metrics-explorer).
+
+## Bind a pipeline slot
+
+Use this procedure for an empty slot.
+
+1. Select the empty slot, or select its `+` action. Positron Flux opens a right-side drawer titled with the slot type, for example **Repositories**.
+2. Select **Connection**. The dropdown lists installed connectors that can fill this slot. If the list is empty, install the connector on [Connections](/connections) first.
+3. Choose the resource for that connection. For source control, the field is **Repository**. For CI/CD, choose the workflow. For Slack, choose the channel. For Linear, choose the project. Some connectors add a group field before the resource field.
+4. Set any slot-specific options. Repository, CI, and CD slots can take a branch. GitHub repository slots can also count squash-merged pull request commits.
+5. Select **Save**. The drawer shows **Saving...** while Positron Flux writes the binding. The page reloads, the slot becomes a bound card, and the coverage count increases.
+
+If only one installed connector can fill the slot, Positron Flux selects that connection for you. **Observability** on **Monitor** binds the connection itself. That slot has no resource field.
+
+Select the close **X** to close the drawer. Select **Cancel** to restore the previous binding and discard unsaved changes.
+
+## Configure a repository slot
+
+Use this procedure after you bind a Git repository, or when you open an already bound **Repositories** slot.
+
+<Frame caption="Repositories drawer for a bound GitHub repository, with the current binding card, Repository, Branch (optional) set to Default branch, Count commits of merged pull requests, Clear this binding, close, and Save.">
+  <img className="block dark:hidden" src="/images/pipelines-bind-dialog-light.png" alt="Repositories drawer over Pipeline Configuration showing a GitHub Repositories binding for positronlabs/flux, Repository and Branch dropdowns, the Count commits of merged pull requests checkbox, a trash icon, close, and Save." />
+  <img className="hidden dark:block" src="/images/pipelines-bind-dialog-dark.png" alt="Repositories drawer over Pipeline Configuration showing a GitHub Repositories binding for positronlabs/flux, Repository and Branch dropdowns, the Count commits of merged pull requests checkbox, a trash icon, close, and Save." />
+</Frame>
+
+1. Select the bound **Repositories** card on **Code**. The drawer shows the current binding card at the top, with the connector name, the bound repository, and a trash icon labeled **Clear this binding**.
+2. Use **Repository** to switch the bound repository when you need a different repo.
+3. Set **Branch (optional)**. The default value is **Default branch**. Choose a named branch when this product should track only that target branch.
+4. Set **Count commits of merged pull requests**. Leave the checkbox off when merge commits already keep the original commits on the tracked branch. Turn it on when the team squash-merges pull requests and you want those original commits counted with their original authors.
+5. Select **Save**. If you changed the repository or the commit-counting setting, Positron Flux asks what to do with historical metric data before it writes the change.
+
+The helper text under the checkbox reads: "Commits of pull requests merged into this branch count toward commit metrics with their original authors, even when the merge squashed them."
+
+CI and CD slots also show **Branch (optional)**. On those slots the empty value is **All branches**.
+
+### Slot drawer fields
+
+| Field | When it appears | What you set |
 | --- | --- | --- |
-| Plan | 1 | Project management |
-| Code | 3 | Source control, AI coding, and developer experience |
-| Build | 2 | CI and quality |
-| Test | 4 | CI tests, coverage, security scanning, and issue tracking |
+| Binding card | The slot is already bound and you have not cleared it | Current connector and resource. The trash icon is **Clear this binding**. |
+| **Connection** | The slot is unbound, or you cleared the current binding | Installed connector that can fill this slot. Placeholder: **Choose a connection...**. |
+| Resource field | You selected a connection that needs a resource | The resource for that slot. The label matches the slot, for example **Repository**, workflow, channel, or project. |
+| Group fields | The connector organizes resources in groups | The group, then any subgroup, then the resource. |
+| **Branch (optional)** | Repositories, Continuous Integration, or Continuous Deployment, after a resource is selected | A target branch. Repositories default to **Default branch**. CI and CD default to **All branches**. |
+| **Count commits of merged pull requests** | The connection is GitHub Repositories and a repository is selected | Whether squash-merged pull request commits count with their original authors. |
+| **Cancel** | You changed a field, or you cleared the binding | Discard unsaved drawer changes and keep the previous binding. |
+| **Save** | Always | Write the binding, or start removal if the binding is cleared. |
+| Close **X** | Always | Close the drawer. |
 
-**OPS** is the outer loop:
+While resources load, the resource field shows **Loading resources...**. While branches load, the branch field shows **Loading branches...**.
 
-| Stage | Slots | What you bind |
-| --- | --- | --- |
-| Deploy | 3 | CD, feature flags, and cloud or hosting |
-| Monitor | 1 | Observability or uptime |
-| Respond | 1 | Incident management |
-| Communicate | 1 | Team chat |
+## Change or remove a binding
 
-## Bind a slot
+Select a bound card to open its drawer. Change the resource, branch, or repository options, then select **Save**.
 
-A bound slot appears as a card. The card shows the connector and the bound resource, such as a repository, project, channel, or environment.
+If you change the connected resource, Positron Flux opens **Change resource**. The dialog asks: "You are changing the connected resource. What would you like to do with the historical metric data from the previous resource?"
 
-An empty slot shows the slot name and a `+` action. Select that action to bind a connector resource.
+| Action | What it does |
+| --- | --- |
+| **Keep data** | Preserve history from the previous resource. Reconnecting that resource later restores it. |
+| **Delete old data** | Permanently delete all metric history from the previous resource. |
+| **Cancel** | Close the dialog and leave the current binding unchanged. |
 
-Select a bound card when you need to change or clear that binding.
+If you change only **Count commits of merged pull requests**, Positron Flux opens **Change commit counting**. The dialog says historical metric data was computed under the previous setting.
 
-## What happens when a stage is unbound
+| Action | What it does |
+| --- | --- |
+| **Keep data & recalculate** | Preserve history. A full backfill recalculates it under the new setting. |
+| **Delete old data** | Delete the metric history and start fresh under the new setting. |
+| **Cancel** | Close the dialog and leave the current setting unchanged. |
 
-Positron Flux measures the stages that have bindings and data.
+To remove a binding:
 
-If Deploy has no binding, [Reading the Dashboard](/improve/dashboard) shows **No deployment source** on **Latest Deployments**. Bind a continuous deployment connector to the Deploy stage.
+1. Open the bound slot.
+2. Select **Clear this binding**. The drawer clears the fields, hides the binding card, and shows **Connection**, **Cancel**, and **Save**. Nothing is deleted yet.
+3. Select **Cancel** if you want to keep the existing binding. The drawer restores the previous values.
+4. Select **Save** to continue removal. Positron Flux opens **Remove binding**.
+5. Choose what to do with historical metric data, or select **Cancel** to abort removal and leave the binding active.
 
-If Respond has no binding, **Mean Time to Recovery** stays unmeasured. That headline metric needs incident data.
+The **Remove binding** dialog asks: "What would you like to do with the historical metric data for this binding?"
 
-If Monitor has no binding, **Uptime** stays unmeasured. That metric needs observability data. You also cannot add an SLI until a monitoring connector is bound to Monitor. See [SLIs and SLOs](/measure/slis-and-slos).
+| Action | What it does |
+| --- | --- |
+| **Keep data** | Stop collecting, but preserve history. Reconnecting the same resource will restore it. |
+| **Delete everything** | Remove the binding and permanently delete all associated metric history. |
+| **Cancel** | Abort removal and leave the binding active. |
 
-Secondary metrics follow the same rule. A metric in the [Metrics catalog](/measure/metrics-catalog) stays empty until the connector that feeds it is installed and bound.
+After **Keep data** or **Delete everything**, the drawer shows **Removing...** and the page reloads. The slot returns to the empty state, and the coverage count decreases.
 
-## Next steps
+## Bind GitHub source control and a deployment workflow
 
-Manage products on [Products](/configuration/products). Install or reconnect connectors on [Connections](/connections). Look up metric definitions in the [Metrics catalog](/measure/metrics-catalog).
+This example starts **Deployment Frequency**, **Lead Time for Changes**, and **Change Failure Rate** for one product. Those headline metrics need source control history and production deployment events. Read them on [Reading the Dashboard](/improve/dashboard).
+
+1. Confirm GitHub is installed on [Connections](/connections). The GitHub card should show the installed state.
+2. Open **Configuration** > **Products** > **Pipelines** for the product you want to measure.
+3. On **Code**, select the empty **Repositories** slot.
+4. Set **Connection** to **GitHub Repositories**.
+5. Set **Repository** to the product repository, for example `positronlabs/flux`.
+6. Leave **Branch (optional)** on **Default branch**, unless this product ships from another branch.
+7. Turn on **Count commits of merged pull requests** if the team squash-merges.
+8. Select **Save**.
+9. On **Deploy**, select the empty **Continuous Deployment** slot.
+10. Set **Connection** to the deployment connector, for example **GitHub Actions**.
+11. Choose the production deployment workflow.
+12. Leave **Branch (optional)** on **All branches**, or restrict the slot to the production branch.
+13. Select **Save**.
+
+After both slots are bound, Positron Flux imports recent data first and older history overnight. **Deployment Frequency** counts completed production deployments. **Lead Time for Changes** measures time from the first commit on a change to the deploy that puts that change in production. **Change Failure Rate** measures the share of completed deployments that failed or were reverted.
+
+If **Latest Deployments** still shows **No deployment source**, the **Deploy** stage has no continuous deployment binding. Bind that slot, then refresh the Dashboard.
+
+## What stays unmeasured when a slot is unbound
+
+If **Deploy** has no continuous deployment binding, **Latest Deployments** shows **No deployment source**. **Deployment Frequency** has no deploy events to count.
+
+If **Code** has no **Repositories** binding, commit and pull request metrics stay empty. **Lead Time for Changes** cannot start from the first commit.
+
+If **Respond** has no binding, **Mean Time to Recovery** stays unmeasured. That headline metric needs incident data.
+
+If **Monitor** has no binding, **Uptime** stays unmeasured. You also cannot add an SLI until a monitoring connector is bound to **Monitor**. See [SLIs and SLOs](/measure/slis-and-slos).
+
+If **Communicate** has no binding, chat metrics such as message volume stay empty.
+
+## Troubleshoot pipeline bindings
+
+### No connections appear in the Connection dropdown
+
+The dropdown lists only installed connectors that can fill the open slot. Install the connector on [Connections](/connections), then reopen the slot. A GitHub repository slot needs GitHub installed. A Slack channel slot needs Slack installed. Reconnect a connector that shows the red warning state on **Connections** before you bind it.
+
+### Resources fail to load
+
+If the drawer shows **Failed to load resources. Check the connection credentials and try again.**, open the connector on [Connections](/connections) and complete authorization again. Then reopen the slot.
+
+### Squash-merged pull requests are missing from per-author commit counts
+
+Open the bound **Repositories** slot. Turn on **Count commits of merged pull requests**, then select **Save**. Choose **Keep data & recalculate** if you want Positron Flux to rebuild commit history under the new setting. Choose **Delete old data** if you want commit metrics to start fresh.
+
+### A bound slot shows data for the wrong branch
+
+Open the slot and set **Branch (optional)** to the branch this product ships from. On a repository slot, **Default branch** follows the repository default. On a CI or CD slot, **All branches** includes every branch the workflow reports. Select **Save** after you change the branch.
+
+### Save stays blocked or shows an error
+
+Required fields must have a value before **Save** succeeds. The drawer can show **Choose a value.**, **That value could not be saved.**, **This item no longer exists.**, **The server could not save this. Try again.**, or **Network error. Try again.** Correct the field, confirm the resource still exists in the connected tool, and select **Save** again.
+
+### Re-bind a resource after Keep data
+
+Bind the same connector and resource on the same slot. Positron Flux restores the preserved history. Charts fill in from that restored history. New events continue from the restored series.
+
+### Re-bind a resource after Delete everything
+
+Bind the connector and resource again. Positron Flux starts a new history for that binding. Previous metric history for the deleted binding does not return. Wait for the import to collect current data, then check [Reading the Dashboard](/improve/dashboard) and [Metrics Explorer](/measure/metrics-explorer).
