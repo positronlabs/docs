@@ -33,15 +33,40 @@
     "dark": "/logo/dark.svg"
   },
   "navigation": {
-    "pages": [
-      "index",
-      "connectors",
-      "onboarding",
-      "connections",
-      "improve",
-      "improve/dashboard",
-      "measure/metrics-explorer",
-      "improve/tools"
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": [
+          "index",
+          "onboarding",
+          "connectors",
+          "connections"
+        ]
+      },
+      {
+        "group": "Measure",
+        "pages": [
+          "improve/dashboard",
+          "measure/metrics-explorer"
+        ]
+      },
+      {
+        "group": "Understand",
+        "pages": [
+          "understand/department-health",
+          "understand/teams-health",
+          "understand/ai-usage",
+          "understand/analytics"
+        ]
+      },
+      {
+        "group": "Improve",
+        "pages": [
+          "improve",
+          "improve/tools",
+          "improve/experiments"
+        ]
+      }
     ]
   },
   "contextual": {

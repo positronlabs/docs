@@ -1,0 +1,50 @@
+---
+title: "AI Usage"
+description: "Review AI adoption and cost, then compare usage with delivery outcomes."
+---
+
+You open AI Usage when you need to review AI adoption and cost for the current product. Go to **Understand** > **AI Usage** in the left sidebar. The page heading is **AI Usage**. The current product name appears as the subtitle under that heading.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/ai-usage-light.png" alt="AI Usage with Last quarter and All teams filters, AI Token Usage, AI API Cost, Cost per PR, and AI Cache Hit Rate cards, Usage & Outcomes charts, and AI effect analysis." />
+  <img className="hidden dark:block" src="/images/ai-usage-dark.png" alt="AI Usage with Last quarter and All teams filters, AI Token Usage, AI API Cost, Cost per PR, and AI Cache Hit Rate cards, Usage & Outcomes charts, and AI effect analysis." />
+</Frame>
+
+## Filter the view
+
+Filter by time range, for example **Last quarter**. Use the **Team** filter to choose **All teams** or a specific team.
+
+## Read the headline cards
+
+Four headline KPI cards summarize AI adoption and cost:
+
+- **AI Token Usage**
+- **AI API Cost**
+- **Cost per PR**
+- **AI Cache Hit Rate**
+
+## Compare usage and outcomes
+
+**Usage & Outcomes** lets you compare an AI **Usage measure** against a delivery **Outcome**.
+
+Choose **Spend** or **Tokens** as the **Usage measure**. Choose **Deployment Frequency**, **Lead Time for Changes**, **Change Failure Rate**, **Mean Time to Recovery**, or **Uptime** as the **Outcome**.
+
+Switch between two views with the carousel controls. Those controls include **Over time**, **Correlation**, **Previous view**, and **Next view**.
+
+### Over time
+
+**Over time** plots the selected usage measure and delivery outcome as stacked time-series charts over the same window.
+
+### Correlation
+
+**Correlation** calculates the correlation coefficient. Set a **Delay** in days. A positive delay pairs the usage measure with the outcome that many days later. Select **Find strongest link** to search for the strongest relationship.
+
+## Review AI effect analysis
+
+**AI effect analysis** groups observed relationships into **INCREASE FACTORS** and **DECREASE FACTORS**. Each row notes whether **Factor precedes outcome** or **Outcome precedes factor**. Select a row to open the matching metric comparison.
+
+Treat correlations and effect factors as leads to investigate, not proof of cause.
+
+## Next steps
+
+Inspect a metric in more detail in [Metrics Explorer](/measure/metrics-explorer). Manage the connectors that feed AI and delivery data on [Connections](/connections).
