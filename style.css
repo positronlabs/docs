@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200..500;1,9..40,300..500&family=JetBrains+Mono:wght@300;400;500&display=swap");
 
 :root {
   --pf-hairline: rgba(15, 21, 32, 0.08);
@@ -19,6 +19,59 @@ pre,
 kbd,
 samp {
   font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body,
+p,
+li,
+.prose,
+.mdx-content,
+#sidebar a,
+#sidebar-content a,
+[data-layout-item="sidebar"] a {
+  font-weight: 300;
+}
+
+#sidebar [aria-current="page"],
+#sidebar-content [aria-current="page"],
+[data-layout-item="sidebar"] [aria-current="page"] {
+  font-weight: 500;
+}
+
+button,
+[data-layout-item="navbar"] a,
+[data-layout-item="navbar"] button {
+  font-weight: 500;
+}
+
+strong,
+b,
+.prose strong,
+.mdx-content strong {
+  font-weight: 500;
+}
+
+h1,
+#page-title,
+[data-layout-item="page-title"] {
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+h2,
+.prose h2,
+.mdx-content h2 {
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+
+h3,
+h4,
+.prose h3,
+.prose h4,
+.mdx-content h3,
+.mdx-content h4 {
+  font-weight: 500;
 }
 
 [data-layout-item="navbar"],
