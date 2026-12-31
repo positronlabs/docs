@@ -1,0 +1,59 @@
+---
+title: "Tools"
+description: "Apply workflow checks, reminders, and automations in the systems your team already uses."
+---
+
+You open Tools when you want to apply a targeted change in the systems your team already uses. Go to **Improve** > **Tools** in the left sidebar. Tools apply targeted workflow checks, reminders, and automations directly in those systems, such as GitHub and Slack.
+
+The page heading is **Tools**. The current product name appears as the subtitle under that heading. Controls at the top include **Search tools…**, a summary count of configured and enabled tools, and **Add a tool**.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/tools-light.png" alt="Tools table with Search tools, a configured and enabled count, Add a tool, and rows for Chat Auto-Responder, Dependency Update Bot, Dungeon Master, PR Size Checker, PR Title Linter, and Stale Branch Reminder." />
+  <img className="hidden dark:block" src="/images/tools-dark.png" alt="Tools table with Search tools, a configured and enabled count, Add a tool, and rows for Chat Auto-Responder, Dependency Update Bot, Dungeon Master, PR Size Checker, PR Title Linter, and Stale Branch Reminder." />
+</Frame>
+
+## Read the tools table
+
+Configured tools appear in a table with five columns:
+
+- **TOOL** shows the name and configured scope, such as a repository or Slack channels.
+- **FLOW** shows the `IN` source to the `OUT` destination.
+- **TRIGGER** shows when the tool runs, such as `On pull request`, `Every 1h`, `Every 24h`, `On badge award`, or `Manual`.
+- **LAST RUN** shows when the tool last ran.
+- The actions column lets you **Enable** or **Disable** the tool. Open the **More actions** menu for **Configure** and **Remove**.
+
+## Add a tool
+
+Select **Add a tool** to browse the catalog. Category tabs include **Pull Requests**, **Pipeline**, **Source Control**, **Work Mgmt**, and **Gamification**.
+
+Examples from the catalog:
+
+- **PR Size Checker** in **Pull Requests** warns or blocks merge when pull requests exceed line thresholds and suggests splitting.
+- **PR Title Linter** in **Pull Requests** enforces configurable pull request title regex rules, such as a ticket-reference pattern.
+- **Dependency Update Bot** in **Source Control** automates dependency updates with grouped pull requests and configurable merge rules.
+- **Stale Branch Reminder** in **Source Control** flags branches that have not been updated and prompts merge or deletion.
+- **Chat Auto-Responder** in **Gamification** replies to a configured chat phrase with a line from a configurable list.
+- **Dungeon Master** in **Gamification** delivers achievement badges, prizes, and milestone announcements.
+
+Tools rely on connected integrations. Install or reconnect those tools on [Connections](/connections).
+
+## Configure a tool
+
+Open **More actions** > **Configure** on any row to open its configuration page.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/tool-detail-light.png" alt="Dependency Update Bot configuration page with INPUTS, TOOL, and OUTPUTS columns, Add input, Add output, and New experiment." />
+  <img className="hidden dark:block" src="/images/tool-detail-dark.png" alt="Dependency Update Bot configuration page with INPUTS, TOOL, and OUTPUTS columns, Add input, Add output, and New experiment." />
+</Frame>
+
+The configuration page uses a three-column layout.
+
+- **INPUTS** shows the connected source data stream, for example a GitHub repository PR list. Select **Add input** to attach another source.
+- **TOOL** shows the enable toggle and tool-specific settings. For example, **Dependency Update Bot** includes max merges per run, merge method, and the maximum semver level to auto-merge.
+- **OUTPUTS** shows where the tool writes its result, for example a GitHub pull request comment or Slack channel. Select **Add output** to add another destination.
+
+## Measure impact
+
+Select **New experiment** in the top right of a tool's configuration page to track the change as a structured before-and-after measurement.
+
+See [Improving your delivery](/improve) for the measure, understand, and improve loop. Tools rely on connected integrations. Manage those integrations on [Connections](/connections).
