@@ -4,12 +4,14 @@
   --pf-hairline: rgba(15, 21, 32, 0.08);
   --pf-on-cyan: #0F1520;
   --pf-cyan: #00A9E8;
+  --pf-sidebar-active: #0088BB;
 }
 
 html.dark,
 html[data-theme="dark"],
 .dark {
   --pf-hairline: rgba(255, 255, 255, 0.07);
+  --pf-sidebar-active: #33C3EF;
 }
 
 code,
@@ -52,7 +54,7 @@ samp {
 .badge,
 button.bg-primary,
 a.bg-primary,
-[class*="bg-primary"] {
+.bg-primary:not([class*="bg-primary/"]) {
   color: var(--pf-on-cyan);
 }
 
@@ -61,6 +63,15 @@ a.bg-primary,
 .badge *,
 button.bg-primary *,
 a.bg-primary *,
-[class*="bg-primary"] * {
+.bg-primary:not([class*="bg-primary/"]) * {
   color: var(--pf-on-cyan);
+}
+
+#sidebar [aria-current="page"],
+#sidebar [aria-current="page"] *,
+#sidebar-content [aria-current="page"],
+#sidebar-content [aria-current="page"] *,
+[data-layout-item="sidebar"] [aria-current="page"],
+[data-layout-item="sidebar"] [aria-current="page"] * {
+  color: var(--pf-sidebar-active);
 }
