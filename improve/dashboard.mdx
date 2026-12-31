@@ -1,29 +1,55 @@
 ---
 title: "Reading the Dashboard"
-description: "How to interpret the Delivery Metrics Dashboard, filter it, and drill into what you see."
+description: "How to read Delivery Metrics on the Positron Flux Dashboard, filter the view, and investigate what changed."
 ---
 
-The **Dashboard** is where you see how your team is delivering. It opens automatically when you sign in, once at least one connector is feeding data, and lives at the top of the main sidebar afterwards.
+You open the Dashboard when you need a current view of delivery. After onboarding, go to **Measure** > **Dashboard** in the left sidebar. The page heading is **Delivery Metrics**. The product name appears as the subtitle under that heading.
 
-## What each chart tells you
+![Delivery Metrics Dashboard with Last quarter and All teams filters, a featured Deployment Frequency chart with an Elite badge and Expand chart, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery cards, plus Latest Deployments and Teams panels.](/images/dashboard.png)
 
-Four time-series charts sit at the top of the **Dashboard**, one per headline metric. **Deployment Frequency** tracks how often your team ships to production. Higher numbers mean smaller, more frequent releases. **Lead Time for Changes** measures how long a commit takes to reach production. Lower is better, because short lead times mean fewer bottlenecks in the pipeline. **Change Failure Rate** is the share of deployments that needed remediation (a rollback, a hotfix, or an incident), so lower is better here too. **Mean Time to Recovery** measures how long production failures last before they are resolved. Shorter is better.
+## Filter the view
 
-Each chart plots your team's values over time, with industry benchmark bands shaded behind the line so you can tell at a glance whether your current value sits in the Elite, High, Medium, or Low band. The band a metric is in matters more than its absolute value, because it puts your numbers in context against what other teams achieve.
+Use the controls at the top of the page to narrow the data.
 
-![Dashboard placeholder](https://placehold.co/1200x675/eef1f3/111827?text=Screenshot%3A+Delivery+Metrics+Dashboard)
-{/* TODO screenshot: the Delivery Metrics Dashboard for the StratusLogic demo account. Capture the four headline charts (Deployment Frequency, Lead Time for Changes, Change Failure Rate, Mean Time to Recovery) with visible trend lines and the benchmark bands behind them. Keep the filter controls at the top in frame. */}
+- The time range filter sets the window, for example **Last quarter**.
+- The team filter scopes the metrics, for example **All teams**.
+- The product switcher in the top bar changes which product you are measuring.
 
-## Focusing on a team, product, or time range
+These filters apply to the headline metrics and the panels below them.
 
-The filter controls at the top of the **Dashboard** let you narrow the view. Pick a team to see only that team's metrics, pick a product to scope to one piece of software, or pick a time range to zoom in on a specific week, month, or quarter. Filters stick as you move around the **Dashboard**, so you do not have to reset them every time you drill in or out.
+## Read the headline metrics
 
-## Drilling into a number
+**Deployment Frequency** is the featured main chart. It shows deploys reaching production, per week. Select **Expand chart** when you want a larger view of that series. A benchmark badge shows Elite, High, Medium, or Low. Shaded bands mark **Regression** and **Improvement** periods on the chart.
 
-Select any chart, or any point on a chart, to open the analysis view for that metric. The current filters carry over, so if you were looking at Team Alpha for the last 30 days, you land in the analysis with Team Alpha and the last 30 days already applied. From the analysis view you can see which of the 55 secondary metrics moved at the same time as the headline one. Treat those correlations as leads to investigate.
+The metric column sits beside the featured chart:
+
+- **Lead Time for Changes** measures first commit to production, per change.
+- **Change Failure Rate** measures deploys that required a fix.
+- **Mean Time to Recovery** measures time from failure to service restored.
+- **Uptime** shows service availability for the selected window.
+
+Select a card in that column to feature it as the main chart. Each card shows the current value, the unit, the trend, and a benchmark badge.
+
+Higher **Deployment Frequency** and **Uptime** are better. Lower **Lead Time for Changes**, **Change Failure Rate**, and **Mean Time to Recovery** are better. Use the benchmark badge to put the current value in context.
+
+## Review deployments and teams
+
+**Latest Deployments** lists recent production deploys. Select **Pipeline** to inspect the pipeline that produced them.
+
+**Teams** lists each team's **Deployment Frequency** for the selected window, with a benchmark badge. Select **Manage teams** to update team membership. Select a team row to filter the Dashboard to that team.
+
+## Investigate related metrics
+
+When a headline metric moves, look for related secondary metrics in **Measure** > **Metrics Explorer**. Treat a correlation as a lead to investigate. Check the surrounding data before you change a process.
 
 ## What is normal when data is missing
 
-The **Dashboard** handles partial data gracefully. A brand-new account shows an empty state that points you at connecting your first tool. A partially connected account plots what it can and leaves the rest with an explanation of which connector is missing. If you have just finished onboarding, expect the **Dashboard** to look sparse for about 30 minutes while Positron Flux backfills history from your connected tools, and refresh from time to time to see the charts fill in.
+The Dashboard plots the metrics that have data for the selected product, team, and time range.
 
-If one metric never has data (for example, **Mean Time to Recovery** when no incident-management connector is hooked up), Positron Flux tells you which connector would populate it, so you know what to add next.
+If no DORA metric reported data in this period, Positron Flux shows **Nothing measured in this period**. Widen the date range, or check the pipeline connection.
+
+If **Latest Deployments** is empty, Positron Flux shows **No deployments yet** or **No deployment source**. Bind a continuous deployment connector to the Deploy stage when the panel asks you to set up the pipeline.
+
+If you have just finished onboarding, the Dashboard shows the initial import first. Positron Flux imports the most recent data, then imports older history overnight. Charts fill in as that import completes. See [Onboarding](/onboarding).
+
+If one metric has no data, check whether the connector that feeds it is installed and bound. For example, **Mean Time to Recovery** needs incident data, and **Uptime** needs observability data. Add or reconnect those tools at **Configuration** > **Connections**. See [Connections](/connections).
