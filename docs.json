@@ -39,7 +39,9 @@
       "onboarding",
       "connections",
       "improve",
-      "improve/dashboard"
+      "improve/dashboard",
+      "measure/metrics-explorer",
+      "improve/tools"
     ]
   },
   "contextual": {

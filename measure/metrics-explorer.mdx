@@ -1,0 +1,54 @@
+---
+title: "Metrics Explorer"
+description: "Plot one or more metrics over time, compare them side by side, and share a filtered investigation view."
+---
+
+You open Metrics Explorer when you need to inspect a metric in more detail. Go to **Measure** > **Metrics Explorer** in the left sidebar. The page heading is **Metrics Explorer**. The current product name appears as the subtitle under that heading.
+
+When no metrics are selected, the page shows **No metrics selected**. The page prompts you to use **Add metric** to chart one or more metrics over time.
+
+## Add a metric
+
+Select **Add metric** to open the metric picker dropdown. Type into **Filter metrics...** to narrow the list by name. For example, typing `deploy` narrows the list to **Deployment Frequency**, **Deployment Success Rate**, and **Deploy Time**.
+
+Each entry shows the metric name and unit. The list covers headline DORA metrics and secondary metrics across Plan, Code, Build, Test, Deploy, Monitor, and Communicate stages. Examples include:
+
+- **Deployment Frequency (deploys/day)**
+- **Lead Time for Changes (hours)**
+- **Change Failure Rate (%)**
+- **Mean Time to Recovery (minutes)**
+- **Uptime (%)**
+- **Average PR Size (lines)**
+- **Build Time (sec)**
+- **Test Pass Rate (%)**
+- **Cycle Time (days)**
+- **AI Token Usage (million tokens)**
+
+<Frame>
+  <img className="block dark:hidden" src="/images/metrics-explorer-multi-light.png" alt="Stacked Deployment Frequency and Change Failure Rate charts on Metrics Explorer with Last quarter and All teams filters." />
+  <img className="hidden dark:block" src="/images/metrics-explorer-multi-dark.png" alt="Stacked Deployment Frequency and Change Failure Rate charts on Metrics Explorer with Last quarter and All teams filters." />
+</Frame>
+
+## Compare metrics
+
+Each metric you add renders as its own stacked chart. You can inspect patterns side by side over the same time axis.
+
+- Drag the grip handle on the left edge (**Drag to reorder**) to change chart order.
+- Select the right-edge handle (**About this metric**) to open the **ABOUT THIS METRIC** side panel with the metric definition.
+- Select the top-right **X** (**Remove metric**) to remove a chart.
+
+## Filter and share the view
+
+One shared time range selector applies to every chart on the page. The options are **Last month**, **Last quarter**, **Last 6 months**, **Last year**, and **Custom range...**.
+
+One team selector also applies to every chart. Choose **All teams** or a specific team.
+
+When you filter to a single team, a shared **LEGEND** compares that team against **Other**.
+
+Selected metrics and filters are stored in the URL. You can bookmark or share an investigation view directly.
+
+## Treat correlations as leads
+
+Treat correlations between metrics as leads to investigate, not proof of cause. Check the surrounding data before you change a process.
+
+Start from [Reading the Dashboard](/improve/dashboard) when you need the headline view of delivery. Manage the connectors that feed these metrics on [Connections](/connections).
