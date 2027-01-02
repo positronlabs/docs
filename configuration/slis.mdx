@@ -1,11 +1,12 @@
 ---
 title: "SLIs and SLOs"
+sidebarTitle: "SLIs"
 description: "Configure product service-level indicators, read SLI status, and see where those targets appear in Positron Flux."
 ---
 
 You open SLI Configuration when you need to set service-level indicators for the current product. Go to **Configuration** > **Products** > **SLIs** in the left sidebar. The page heading is **SLI Configuration**. The current product name appears as the subtitle under that heading.
 
-SLIs are product-wide. They are not filtered by team. Bind a monitoring connector to the Monitor stage on [Pipelines](/configuration/pipelines) before you add an SLI. Install or reconnect that connector on [Connections](/connections).
+SLIs are product-wide. They are not filtered by team. Bind a monitoring connector to the Monitor stage on [Pipelines](/configuration/pipelines) before you add an SLI. Install or reconnect that connector on [Connections](/configuration/connections).
 
 <Frame>
   <img className="block dark:hidden" src="/images/slis-light.png" alt="SLI Configuration with Healthy, Warning, Error, and No Data summary cards, 1 / 10 SLIs configured, Add SLI, and a table row for Uptime with target >= 99.9% and Healthy status." />
@@ -41,7 +42,7 @@ Select **Edit** to change an SLI. Select **Delete** to remove it.
 
 Configured SLIs show up in several product views.
 
-On [Reading the Dashboard](/improve/dashboard), an SLI such as **Uptime** appears with the headline metrics when observability data is connected.
+On [Dashboard](/measure/dashboard), an SLI such as **Uptime** appears with the headline metrics when observability data is connected.
 
 On an individual product tab in [Department health](/understand/department-health), **Uptime** appears in the **Status** section when observability data is connected.
 
@@ -51,4 +52,4 @@ On [AI Usage](/understand/ai-usage), you can choose an SLI such as **Uptime** as
 
 ## Next steps
 
-Manage products on [Products](/configuration/products). Bind the Monitor stage on [Pipelines](/configuration/pipelines). Install or reconnect monitoring connectors on [Connections](/connections).
+Manage products on [Products](/configuration/products). Bind the Monitor stage on [Pipelines](/configuration/pipelines). Install or reconnect monitoring connectors on [Connections](/configuration/connections).

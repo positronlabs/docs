@@ -3,7 +3,11 @@ title: "Connections"
 description: "Install, configure, and reconnect connectors from the Connections catalog after onboarding."
 ---
 
-After onboarding, you manage connectors at **Configuration** > **Connections** in the left sidebar. The page is a catalog of the tools Positron Flux can read. Installed connectors sit in the same grid as connectors you can still add. See [Connector catalog](/integrations/connector-catalog) for the available connector groups.
+A connector is how you plug one of your team's tools into Positron Flux. One tool, one connector. If your team uses GitHub, Jira, and Slack, that is three connectors. Each connector reads data from its tool. Together they feed the Dashboard.
+
+The first time you sign in, onboarding walks you through connecting tools. See [Onboarding](/onboarding) for that flow.
+
+After onboarding, you manage connectors at **Configuration** > **Connections** in the left sidebar. The page is a catalog of the tools Positron Flux can read. Installed connectors sit in the same grid as connectors you can still add. From there you can add a new connector, change what it reads, or disconnect it. See [Connector catalog](/configuration/connector-catalog) for the available connector groups.
 
 Connections are scoped at the organization level. Everyone in the organization shares the same catalog. After you install a connector, you bind it to the products that should receive its data. The current product name appears under the **Connections** heading.
 
@@ -38,6 +42,27 @@ Select **Install** on the connector card. Positron Flux opens the connector deta
 
 When you return to **Connections**, the card is in the installed state. It shows the blue border and blue check icon, and the button reads **Configure**. Bind the connector to the products that should use its data.
 
+## Review a connected tool
+
+Select **Configure** on an installed connector card. Positron Flux opens the connector detail page.
+
+The page heading names the tool. A **Connected** card shows that the connector is configured. Select **Manage** to change the connection. Select **Disconnect** if you no longer want Positron Flux to read from that tool.
+
+One connector can expose several components. GitHub, for example, lists these items under **Components**:
+
+- **GitHub Repositories** tracks commits, pull requests, and code reviews.
+- **GitHub Actions** tracks CI/CD pipeline runs and deployments.
+- **GitHub Dependabot** tracks Dependabot alerts and code scanning.
+- **GitHub Tools** receives webhook events for pull requests and posts check results on those pull requests.
+- **GitHub Copilot (Organization)** tracks org-wide Copilot usage, adoption, and cost metrics.
+
+Those components cover repositories, CI/CD, security, tools, and AI coding. Other connectors expose the components that match the tool.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/connector-configure-light.png" alt="GitHub connector Configure page with a Connected card, Manage and Disconnect actions, and a Components list for GitHub Repositories, GitHub Actions, GitHub Dependabot, GitHub Tools, and GitHub Copilot (Organization)." />
+  <img className="hidden dark:block" src="/images/connector-configure-dark.png" alt="GitHub connector Configure page with a Connected card, Manage and Disconnect actions, and a Components list for GitHub Repositories, GitHub Actions, GitHub Dependabot, GitHub Tools, and GitHub Copilot (Organization)." />
+</Frame>
+
 ## Configure or disconnect a connector
 
 Select **Configure** on an installed card. On the detail page you can change what Positron Flux reads from the tool. For example, you can add a GitHub repository the team just created. You can also disconnect the connector if you no longer want Positron Flux to read from that tool.
@@ -46,4 +71,4 @@ If the card shows the red warning state, select **Configure** and complete autho
 
 ## Who can install, configure, and disconnect
 
-Connectors are shared by everyone in your Positron Flux organization, so the actions that change them are restricted to admins. If you are signed in as a member, the catalog looks the same, but install and configure actions are unavailable. Ask an admin on your team if you need a connector installed, reconnected, or changed.
+Connectors are shared by everyone in your Positron Flux organization, so the actions that change them are restricted to admins. Only admins can install, configure, or disconnect a connector. If you are signed in as a member, the catalog looks the same, but install and configure actions are unavailable. Ask an admin on your team if you need a connector installed, reconnected, or changed.

@@ -3,7 +3,7 @@ title: "Pipelines"
 description: "Bind, edit, and remove connector resources on each Positron Flux delivery stage, including repository branch and squash-merge commit settings."
 ---
 
-Bind connected tool resources to a product so Positron Flux can measure that product's delivery. Go to **Configuration** > **Products** > **Pipelines** in the left sidebar. Each product has its own pipeline. Switch products from the product switcher in the top bar. Manage the product list on [Products](/configuration/products). Install connectors on [Connections](/connections). See [Connector catalog](/integrations/connector-catalog) for the connector groups Positron Flux supports.
+Bind connected tool resources to a product so Positron Flux can measure that product's delivery. Go to **Configuration** > **Products** > **Pipelines** in the left sidebar. Each product has its own pipeline. Switch products from the product switcher in the top bar. Manage the product list on [Products](/configuration/products). Install connectors on [Connections](/configuration/connections). See [Connector catalog](/configuration/connector-catalog) for the connector groups Positron Flux supports.
 
 Only admins can open this page and change bindings. If you are signed in as a member, ask an admin to bind, edit, or remove a slot.
 
@@ -37,14 +37,14 @@ Each stage card shows a bound-slot count, for example **2/3** on **Code**. A bou
 
 **Continuous Integration** and **Quality** each appear on both **Build** and **Test**. Bind the workflow or quality project that matches the stage you are measuring. A build workflow belongs on **Build**. A test workflow or coverage project belongs on **Test**.
 
-Positron Flux measures the slots that have bindings and data. Headline metrics on [Reading the Dashboard](/improve/dashboard) stay empty until the slots that feed them are bound. Secondary metrics in the [Metrics catalog](/measure/metrics-catalog) follow the same rule. Plot a metric over time in [Metrics Explorer](/measure/metrics-explorer).
+Positron Flux measures the slots that have bindings and data. Headline metrics on [Reading the Dashboard](/measure/dashboard) stay empty until the slots that feed them are bound. Secondary metrics in the [Metrics catalog](/reference/metrics-catalog) follow the same rule. Plot a metric over time in [Metrics Explorer](/measure/metrics-explorer).
 
 ## Bind a pipeline slot
 
 Use this procedure for an empty slot.
 
 1. Select the empty slot, or select its `+` action. Positron Flux opens a right-side drawer titled with the slot type, for example **Repositories**.
-2. Select **Connection**. The dropdown lists installed connectors that can fill this slot. If the list is empty, install the connector on [Connections](/connections) first.
+2. Select **Connection**. The dropdown lists installed connectors that can fill this slot. If the list is empty, install the connector on [Connections](/configuration/connections) first.
 3. Choose the resource for that connection. For source control, the field is **Repository**. For CI/CD, choose the workflow. For Slack, choose the channel. For Linear, choose the project. Some connectors add a group field before the resource field.
 4. Set any slot-specific options. Repository, CI, and CD slots can take a branch. GitHub repository slots can also count squash-merged pull request commits.
 5. Select **Save**. The drawer shows **Saving...** while Positron Flux writes the binding. The page reloads, the slot becomes a bound card, and the coverage count increases.
@@ -128,9 +128,9 @@ After **Keep data** or **Delete everything**, the drawer shows **Removing...** a
 
 ## Bind GitHub source control and a deployment workflow
 
-This example starts **Deployment Frequency**, **Lead Time for Changes**, and **Change Failure Rate** for one product. Those headline metrics need source control history and production deployment events. Read them on [Reading the Dashboard](/improve/dashboard).
+This example starts **Deployment Frequency**, **Lead Time for Changes**, and **Change Failure Rate** for one product. Those headline metrics need source control history and production deployment events. Read them on [Reading the Dashboard](/measure/dashboard).
 
-1. Confirm GitHub is installed on [Connections](/connections). The GitHub card should show the installed state.
+1. Confirm GitHub is installed on [Connections](/configuration/connections). The GitHub card should show the installed state.
 2. Open **Configuration** > **Products** > **Pipelines** for the product you want to measure.
 3. On **Code**, select the empty **Repositories** slot.
 4. Set **Connection** to **GitHub Repositories**.
@@ -156,7 +156,7 @@ If **Code** has no **Repositories** binding, commit and pull request metrics sta
 
 If **Respond** has no binding, **Mean Time to Recovery** stays unmeasured. That headline metric needs incident data.
 
-If **Monitor** has no binding, **Uptime** stays unmeasured. You also cannot add an SLI until a monitoring connector is bound to **Monitor**. See [SLIs and SLOs](/measure/slis-and-slos).
+If **Monitor** has no binding, **Uptime** stays unmeasured. You also cannot add an SLI until a monitoring connector is bound to **Monitor**. See [SLIs and SLOs](/configuration/slis).
 
 If **Communicate** has no binding, chat metrics such as message volume stay empty.
 
@@ -164,11 +164,11 @@ If **Communicate** has no binding, chat metrics such as message volume stay empt
 
 ### No connections appear in the Connection dropdown
 
-The dropdown lists only installed connectors that can fill the open slot. Install the connector on [Connections](/connections), then reopen the slot. A GitHub repository slot needs GitHub installed. A Slack channel slot needs Slack installed. Reconnect a connector that shows the red warning state on **Connections** before you bind it.
+The dropdown lists only installed connectors that can fill the open slot. Install the connector on [Connections](/configuration/connections), then reopen the slot. A GitHub repository slot needs GitHub installed. A Slack channel slot needs Slack installed. Reconnect a connector that shows the red warning state on **Connections** before you bind it.
 
 ### Resources fail to load
 
-If the drawer shows **Failed to load resources. Check the connection credentials and try again.**, open the connector on [Connections](/connections) and complete authorization again. Then reopen the slot.
+If the drawer shows **Failed to load resources. Check the connection credentials and try again.**, open the connector on [Connections](/configuration/connections) and complete authorization again. Then reopen the slot.
 
 ### Squash-merged pull requests are missing from per-author commit counts
 
@@ -188,4 +188,4 @@ Bind the same connector and resource on the same slot. Positron Flux restores th
 
 ### Re-bind a resource after Delete everything
 
-Bind the connector and resource again. Positron Flux starts a new history for that binding. Previous metric history for the deleted binding does not return. Wait for the import to collect current data, then check [Reading the Dashboard](/improve/dashboard) and [Metrics Explorer](/measure/metrics-explorer).
+Bind the connector and resource again. Positron Flux starts a new history for that binding. Previous metric history for the deleted binding does not return. Wait for the import to collect current data, then check [Reading the Dashboard](/measure/dashboard) and [Metrics Explorer](/measure/metrics-explorer).
