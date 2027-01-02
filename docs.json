@@ -38,22 +38,22 @@
         "group": "Get started",
         "pages": [
           "index",
-          "onboarding",
-          "connectors",
-          "connections"
+          "onboarding"
         ]
       },
       {
         "group": "Measure",
         "pages": [
-          "improve/dashboard",
-          "measure/metrics-explorer",
-          "measure/metrics-catalog",
-          "measure/slis-and-slos",
+          "measure/dashboard",
           "measure/reports",
-          "measure/report-types-and-schedules",
           "measure/surveys",
-          "measure/survey-instruments"
+          {
+            "group": "Metrics Explorer",
+            "root": "measure/metrics-explorer",
+            "pages": [
+              "reference/metrics-catalog"
+            ]
+          }
         ]
       },
       {
@@ -62,43 +62,122 @@
           "understand/department-health",
           "understand/teams-health",
           "understand/ai-usage",
-          "understand/analytics",
-          "understand/correlation-matrix",
-          "understand/temporal-analysis"
+          {
+            "group": "Analytics",
+            "root": "understand/analytics",
+            "expanded": true,
+            "pages": [
+              "understand/correlation-matrix",
+              "understand/temporal-analysis"
+            ]
+          }
         ]
       },
       {
         "group": "Improve",
         "pages": [
-          "improve",
-          "improve/tools",
-          "improve/tool-catalog",
-          "improve/experiments",
-          "improve/running-experiments",
+          {
+            "group": "Tools",
+            "root": "improve/tools",
+            "pages": [
+              "reference/tool-catalog"
+            ]
+          },
+          {
+            "group": "Experiment Workbench",
+            "root": "improve/experiments",
+            "pages": [
+              "improve/running-experiments"
+            ]
+          },
           "improve/badges"
         ]
       },
       {
         "group": "Configuration",
         "pages": [
-          "configuration/products",
-          "configuration/pipelines",
+          {
+            "group": "Products",
+            "root": "configuration/products",
+            "expanded": true,
+            "pages": [
+              "configuration/pipelines",
+              "configuration/slis"
+            ]
+          },
+          {
+            "group": "Connections",
+            "root": "configuration/connections",
+            "pages": [
+              "configuration/connector-catalog"
+            ]
+          },
           "configuration/teams",
-          "configuration/members",
-          "configuration/contributor-mapping",
+          {
+            "group": "Members",
+            "root": "configuration/members",
+            "pages": [
+              "configuration/contributor-mapping"
+            ]
+          },
           "configuration/billing",
           "configuration/subscription"
         ]
       },
       {
-        "group": "Integrations",
+        "group": "Integrations and reference",
         "pages": [
-          "integrations/connector-catalog",
-          "integrations/mcp"
+          "reference/mcp"
         ]
       }
     ]
   },
+  "redirects": [
+    {
+      "source": "/improve/dashboard",
+      "destination": "/measure/dashboard"
+    },
+    {
+      "source": "/measure/report-types-and-schedules",
+      "destination": "/measure/reports"
+    },
+    {
+      "source": "/measure/survey-instruments",
+      "destination": "/measure/surveys"
+    },
+    {
+      "source": "/measure/metrics-catalog",
+      "destination": "/reference/metrics-catalog"
+    },
+    {
+      "source": "/measure/slis-and-slos",
+      "destination": "/configuration/slis"
+    },
+    {
+      "source": "/improve",
+      "destination": "/#how-positron-flux-works"
+    },
+    {
+      "source": "/improve/tool-catalog",
+      "destination": "/reference/tool-catalog"
+    },
+    {
+      "source": "/connections",
+      "destination": "/configuration/connections"
+    },
+    {
+      "source": "/connectors",
+      "destination": "/configuration/connections"
+    },
+    {
+      "source": "/integrations/connector-catalog",
+      "destination": "/configuration/connector-catalog"
+    },
+    {
+      "source": "/integrations/mcp",
+      "destination": "/reference/mcp"
+    }
+  ],
   "contextual": {
     "options": [
       "copy",
