@@ -3,34 +3,93 @@ title: "Positron Flux"
 description: "Measure, understand, and improve software delivery with Positron Flux."
 ---
 
-As engineering organizations grow, delivery slows and costs rise. The data that explains why is scattered across source control, CI/CD, issue trackers, observability, and chat tools.
+Positron Flux brings delivery data from source control, CI/CD, issue trackers, observability, and chat tools into one place. You can see what changed, investigate where work slows, and check whether a change helped.
 
-Positron Flux brings that delivery data together so you can see what changed, investigate where work slows, and check whether a change helped.
+<Frame>
+  <img className="block dark:hidden" src="/images/dashboard-light.png" alt="Delivery Metrics Dashboard with Last quarter and All teams filters, a featured Deployment Frequency chart with an Elite badge and Expand chart, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery cards, plus Latest Deployments and Teams panels." />
+  <img className="hidden dark:block" src="/images/dashboard-dark.png" alt="Delivery Metrics Dashboard with Last quarter and All teams filters, a featured Deployment Frequency chart with an Elite badge and Expand chart, Lead Time for Changes, Change Failure Rate, and Mean Time to Recovery cards, plus Latest Deployments and Teams panels." />
+</Frame>
 
-## Measure
+## Start here
+
+1. Complete [Onboarding](/onboarding) the first time you sign in.
+2. Install or reconnect tools on [Connections](/configuration/connections).
+3. Bind those tools to pipeline stages on [Pipelines](/configuration/pipelines).
+4. Open the [Dashboard](/measure/dashboard) after the initial import finishes.
+
+## How Positron Flux works
+
+You use Positron Flux as a three-step loop: measure what is happening, understand what changed, then improve and check the result with evidence.
+
+### Measure
 
 Connect the tools you already use. Positron Flux shows delivery as it really is across DORA metrics and secondary metrics.
 
-Open [Dashboard](/improve/dashboard) for the headline view of those metrics over time. Use [Metrics Explorer](/measure/metrics-explorer) when you need to inspect a metric in more detail. Generate a PDF summary on [Reports](/measure/reports). Monitor team health on [Surveys](/measure/surveys).
+Open the [Dashboard](/measure/dashboard) for the headline view of those metrics over time. Use [Metrics Explorer](/measure/metrics-explorer) when you need to inspect a metric in more detail. Generate a PDF summary on [Reports](/measure/reports). Monitor team health on [Surveys](/measure/surveys).
 
-## Understand
+### Understand
 
-When a metric moves, you need to know what changed and where delivery slows.
+When a metric moves, you need to know what changed and where delivery slows. Secondary metrics and the anomaly correlator show what else moved at the same time.
+
+Treat those correlations as leads to investigate. For example, **Lead Time for Changes** may rise in the same window that pull request size and review wait time also rise. Inspect the surrounding data before you change a process.
 
 Inspect [Department health](/understand/department-health), [Teams health](/understand/teams-health), [AI Usage](/understand/ai-usage), and [Analytics](/understand/analytics). These views measure teams. They do not rank or score individual developers.
 
-Treat a correlation as a lead to investigate. Look at the surrounding data before you change a process.
-
-## Improve
+### Improve
 
 Once you have a candidate change, test it systematically.
 
-Use [Tools](/improve/tools) to apply a change in the systems your team already uses. Use [Experiment Workbench](/improve/experiments) to run a structured check and see what worked with evidence. Celebrate milestones on [Badges](/improve/badges).
+Use [Tools](/improve/tools) to apply a change in the systems your team already uses, such as GitHub and Slack. Use [Experiment Workbench](/improve/experiments) to run a structured before-and-after measurement and see what worked with evidence. Celebrate milestones on [Badges](/improve/badges).
 
-## Next steps
+### Pace yourself
 
-- Start with [Onboarding](/onboarding) if you are signing in for the first time.
-- Read [Connectors](/connectors) to learn how Positron Flux reads from your tools.
-- Manage installed tools on [Connections](/connections).
-- Follow the [Improve](/improve) loop after your first metrics appear.
-- Learn how to read the [Dashboard](/improve/dashboard).
+Delivery moves slowly. Meaningful changes show up over weeks. Pick one metric to focus on, pick one experiment or tool to try, and give it four weeks before judging the result. Changing everything at once produces noise you cannot untangle.
+
+## Find a screen
+
+Use this map to open the same screens you see in the Positron Flux sidebar.
+
+### Measure
+
+- [Dashboard](/measure/dashboard): headline DORA metrics, deployments, and teams for the selected window.
+- [Reports](/measure/reports): generate, share, and schedule PDF summaries.
+- [Surveys](/measure/surveys): create team health surveys and review closed results.
+- [Metrics Explorer](/measure/metrics-explorer): plot one or more metrics over time.
+- [Metrics catalog](/reference/metrics-catalog): look up the unit and definition of each metric.
+
+### Understand
+
+- [Department health](/understand/department-health): compare DORA metrics across products.
+- [Teams health](/understand/teams-health): compare team delivery metrics for a selected period.
+- [AI Usage](/understand/ai-usage): review AI adoption and cost against delivery outcomes.
+- [Analytics](/understand/analytics): compare how metrics move together or around a target.
+- [Correlation Matrix](/understand/correlation-matrix): read signed coefficients and drill into a pair.
+- [Temporal Analysis](/understand/temporal-analysis): inspect lag around a target metric.
+
+### Improve
+
+- [Tools](/improve/tools): apply workflow checks, reminders, and automations.
+- [Tool catalog](/reference/tool-catalog): look up every live tool, its plan, and what it does.
+- [Experiment Workbench](/improve/experiments): run a structured before-and-after measurement.
+- [Running experiments](/improve/running-experiments): design an experiment and read the result.
+- [Badges](/improve/badges): celebrate engineering milestones.
+
+### Configuration
+
+- [Products](/configuration/products): manage products, pipelines, and SLIs.
+- [Pipelines](/configuration/pipelines): bind connector resources to delivery stages.
+- [SLIs](/configuration/slis): set product service-level indicators.
+- [Connections](/configuration/connections): install, configure, and reconnect connectors.
+- [Connector catalog](/configuration/connector-catalog): list the connector groups Positron Flux supports.
+- [Teams](/configuration/teams): define the canonical teams that slice delivery data.
+- [Members](/configuration/members): manage contributors, app users, and invites.
+- [Contributor mapping](/configuration/contributor-mapping): map identities across connected tools.
+- [Billing](/configuration/billing): review plan, payment, and usage details.
+- [Subscription](/configuration/subscription): compare plans and choose a billing period.
+
+## Integrations and reference
+
+- [MCP server](/reference/mcp): connect AI assistants and MCP clients to Positron Flux.
+- [Metrics catalog](/reference/metrics-catalog): look up the 75 delivery metrics.
+- [Tool catalog](/reference/tool-catalog): look up the 16 live improvement tools.
+- [Connector catalog](/configuration/connector-catalog): look up the 31 connector groups.

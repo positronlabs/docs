@@ -5,7 +5,7 @@ description: "Map connector resources into the eight Positron Flux delivery stag
 
 You open Pipelines when you need to bind connected tool resources to a product's delivery stages. Go to **Configuration** > **Products** > **Pipelines** in the left sidebar. The page heading is **Pipeline Configuration**. The current product name appears as the subtitle under that heading.
 
-Each product has its own pipeline. Binding resources per product keeps metrics isolated across multiple products. Manage the product list on [Products](/configuration/products). Install connectors on [Connections](/connections).
+Each product has its own pipeline. Binding resources per product keeps metrics isolated across multiple products. Manage the product list on [Products](/configuration/products). Install connectors on [Connections](/configuration/connections).
 
 The page shows how many slots are bound, for example **13 / 16 slots bound**.
 
@@ -48,14 +48,14 @@ Select a bound card when you need to change or clear that binding.
 
 Positron Flux measures the stages that have bindings and data.
 
-If Deploy has no binding, [Reading the Dashboard](/improve/dashboard) shows **No deployment source** on **Latest Deployments**. Bind a continuous deployment connector to the Deploy stage.
+If Deploy has no binding, [Dashboard](/measure/dashboard) shows **No deployment source** on **Latest Deployments**. Bind a continuous deployment connector to the Deploy stage.
 
 If Respond has no binding, **Mean Time to Recovery** stays unmeasured. That headline metric needs incident data.
 
-If Monitor has no binding, **Uptime** stays unmeasured. That metric needs observability data. You also cannot add an SLI until a monitoring connector is bound to Monitor. See [SLIs and SLOs](/measure/slis-and-slos).
+If Monitor has no binding, **Uptime** stays unmeasured. That metric needs observability data. You also cannot add an SLI until a monitoring connector is bound to Monitor. See [SLIs and SLOs](/configuration/slis).
 
-Secondary metrics follow the same rule. A metric in the [Metrics catalog](/measure/metrics-catalog) stays empty until the connector that feeds it is installed and bound.
+Secondary metrics follow the same rule. A metric in the [Metrics catalog](/reference/metrics-catalog) stays empty until the connector that feeds it is installed and bound.
 
 ## Next steps
 
-Manage products on [Products](/configuration/products). Install or reconnect connectors on [Connections](/connections). Look up metric definitions in the [Metrics catalog](/measure/metrics-catalog).
+Manage products on [Products](/configuration/products). Install or reconnect connectors on [Connections](/configuration/connections). Look up metric definitions in the [Metrics catalog](/reference/metrics-catalog).
